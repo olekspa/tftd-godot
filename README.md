@@ -10,6 +10,9 @@
 | [Tactical camera](docs/tactical-inspection-zoom.md) | Hold Ctrl and scroll over the isometric battlefield to inspect a location at up to 4×. Home restores 1×. |
 | [Triton seats](docs/triton-stations.md) | Compare two optional crew stations with their stock counterparts. Both versions can be built in separate directories. |
 | [Reef relief](docs/reef_relief.md) | Compare 36 limestone and rock variants with the original terrain at the same triangle count. |
+| [Kelp and seagrass](docs/terrain-benthic.md) | Use the optional folded leaf profiles on ten vegetation tiles. |
+| [Craft preview](docs/craft-preview.md) | Try a hull in an interception or a sub pen without replacing your normal GLBs. |
+| [Blender workshop](tools/blender/workshop/README.md) | Build one of 41 editable craft, crew and scenery models and its individual 4K maps. |
 
 [Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). The standard globe includes the [pointer controls](https://github.com/rothmich/tftd-godot/pull/1). The orbital camera activates only with the optional data and switch.
 

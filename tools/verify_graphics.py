@@ -18,13 +18,18 @@ def main():
     parser.add_argument("--seats", action="store_true", help="requires both Triton seat sets")
     parser.add_argument("--reef", action="store_true", help="requires stock and relief terrain sets")
     parser.add_argument("--earth", action="store_true", help="requires the full offline Earth pack")
+    parser.add_argument("--benthic", action="store_true", help="requires stock and folded leaf exports")
+    parser.add_argument("--workshop", action="store_true", help="requires 41 workshop models, built craft and weapons")
     args = parser.parse_args()
     LOGS.mkdir(parents=True, exist_ok=True)
     failures = []
 
-    def check(label, command, success, orbit=False, overview=False):
+    def check(label, command, success, orbit=False, overview=False, preview=False):
         env = dict(os.environ, TFTD_ORBIT=str(int(orbit)), TFTD_EARTH_8K=str(int(overview)))
         env.pop("TACTICAL_ZOOM_CAPTURE_DIR", None)
+        env.pop("TFTD_CRAFT_PREVIEW_DIR", None)
+        if preview:
+            env["TFTD_CRAFT_PREVIEW_DIR"] = str(ROOT / "cache/fidelity/aaa/models")
         log = LOGS / (label + ".log")
         try:
             with log.open("wb") as output:
@@ -72,6 +77,21 @@ def main():
             args.godot, "--headless", "--path", "project", "--script", "../tests/reef_relief.gd",
             "--", str(ROOT / "cache/reef-stock"), str(ROOT / "cache/reef-relief"),
         ], r"^REEF RELIEF 70 GLBs, FAILS=0$")
+    scene("craft_preview", r"^Craft preview FAILS=0$")
+    if args.benthic:
+        check("benthic", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/benthic.gd",
+            "--", str(ROOT / "cache/stock"), str(ROOT / "cache/benthic"),
+        ], r"^Benthic comparison 70 tiles, FAILS=0$")
+    if args.workshop:
+        check("workshop", [
+            args.godot, "--headless", "--path", "project",
+            "--script", "../tools/blender/workshop/verify.gd", "--", "all",
+        ], r"^Workshop GLB checks 41/41$")
+        scene("interception_models", r"^FAILS=0$")
+        check("alternate-hulls", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/interception_models.gd",
+        ], r"^FAILS=0$", preview=True)
     if args.earth:
         check("earth-pages", [sys.executable, "tests/earth_pages.py"], r"^OK$")
         scene("earth", r"^Earth \d+ checks FAILS=0$", True, True)
