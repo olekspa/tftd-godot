@@ -13,6 +13,12 @@ dest=Path(args[0]).resolve()
 dest.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
+# --benthic adds swept kelp and seagrass to the WEEDS bank only.
+BENTHIC='--benthic' in args
+if BENTHIC:
+    args.remove('--benthic')
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from benthic import garden as benthic_garden
 s.render.engine='CYCLES'
 s.cycles.samples=10
 s.cycles.use_denoising=True
@@ -340,11 +346,15 @@ def limestone(i):
                 x=.91*cos(a)-(d+.04*k)*sin(a);y=.91*sin(a)+(d+.04*k)*cos(a)
                 peb((x,y,z+.043*k),(.08 if side%2==0 else r,r if side%2==0 else .08,.037),[algae,rock,chalk][k])
 def garden(i):
+    if BENTHIC:
+        benthic_garden(mesh,green,i)
+    # Keep the original random draws so the stems behind the leaves do not move.
     # An outer skirt of broad curved blades fills the space between stems.
     for j in range(36):
         a=j*2.4
         d=U(.37,.65);height=U(.23,.53) if i<=2 else U(.13,.36)
         width=U(.038,.088);v=[]
+        if BENTHIC:continue
         for k in range(6):
             t=k/5;r=d+.22*t*t;angle=a+.28*t
             for side in (-1,0,1):
