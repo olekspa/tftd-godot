@@ -46,6 +46,12 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 | --- | --- |
 | ![CORAL_10 · Limestone · stock](reef/coral-before.jpg) | ![CORAL_10 · Limestone · optional relief](reef/coral-after.jpg) |
 
+## Unit models in battle
+
+| Installed models | Revised models |
+| --- | --- |
+| ![Aquanauts · Installed models](deployment/suit-before.jpg) | ![Aquanauts · Revised models](deployment/suit-after.jpg) |
+
 ## New model comparisons
 
 | Godot · original | Godot · preview |
@@ -99,5 +105,6 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Gauss weapons and Hydro-Jet Cannon](gauss/) | 8 |
 | [Volcanic terrain](vents/) | 2 |
 | [Triton deck and service hatch](triton/) | 2 |
+| [Unit models in battle](deployment/) | 3 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
