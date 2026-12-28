@@ -1,10 +1,12 @@
 # TFTD Godot · visual review
 
-These are project renders and gameplay captures at several stages of development. [Cursor-anchored zoom](pointer/) shows the input change. [Air Lock](room/) shows the optional room change. The orbital renderer, model studies and tactical experiments are separate previews. The inspection tool and the [Windows build check](windows/) leave game visuals unchanged.
+The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) and [battle zoom](zoom/) each have dedicated comparisons. The later model studies and rendering experiments show earlier development work and may include features outside these pull requests.
 
 [Graphics source](https://github.com/olekspa/tftd-godot/tree/graphics) · [Build and test notes](https://github.com/olekspa/tftd-godot/blob/graphics/docs/graphics-review.md) · [NASA imagery and NOAA ETOPO relief credits](https://github.com/olekspa/tftd-godot/blob/graphics/docs/geoscape-orbit.md#source-imagery-and-relief)
 
 [Controls PR](https://github.com/rothmich/tftd-godot/pull/1) · [Mesh inspection PR](https://github.com/rothmich/tftd-godot/pull/2) · [PowerShell PR](https://github.com/rothmich/tftd-godot/pull/3) · [Air Lock PR](https://github.com/rothmich/tftd-godot/pull/4)
+
+[Orbital Geoscape PR](https://github.com/rothmich/tftd-godot/pull/5) · [Battle restart fix](https://github.com/rothmich/tftd-godot/pull/6)
 
 ## Earth from orbit
 
@@ -18,15 +20,21 @@ These are project renders and gameplay captures at several stages of development
 | --- | --- |
 | ![Terrain · Andes](preview/andes.jpg) | ![Terrain · Tonga Trench](preview/tonga.jpg) |
 
+## Tactical camera
+
+| Original view · 1× | Inspection · 4× |
+| --- | --- |
+| ![Triton deployment · Original view · 1×](zoom/squad-before.jpg) | ![Triton deployment · Inspection · 4×](zoom/squad-after.jpg) |
+
 ## Room and equipment studies
 
 | Air Lock · default | Air Lock · lined |
 | --- | --- |
 | ![Dive pool · Air Lock · default](room/pool-before.jpg) | ![Dive pool · Air Lock · lined](room/pool-after.jpg) |
 
-| Earlier Triton seating | Revised crew stations |
+| Triton · stock | Triton · detailed seat |
 | --- | --- |
-| ![Triton · Earlier Triton seating](models/seats-before.jpg) | ![Triton · Revised crew stations](models/seats-after.jpg) |
+| ![Tile 38 · Triton · stock](stations/cabin-before.jpg) | ![Tile 38 · Triton · detailed seat](stations/cabin-after.jpg) |
 
 ## Browse the captures
 
@@ -34,6 +42,8 @@ Open a section below, then select any still for the original pixel dimensions. T
 
 | Section | Views |
 | --- | ---: |
+| [Triton crew stations](stations/) | 2 |
+| [Tactical inspection zoom](zoom/) | 1 |
 | [Cursor-anchored zoom](pointer/) | 2 |
 | [Windows build verification](windows/) | 1 |
 | [Air Lock](room/) | 3 |
