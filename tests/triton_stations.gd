@@ -1,7 +1,7 @@
 extends SceneTree
 
-## Integration check for clean stock and detailed Triton station GLBs.
-## Pass the stock and detailed model directories after --.
+## Integration check for explicit-stock and default-detailed Triton station GLBs.
+## Pass those model directories after --.
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -24,6 +24,9 @@ func _run() -> void:
 			continue
 		if absf(stock.bounds_min.y - detailed.bounds_min.y) > 0.001 or absf(stock.bounds_max.y - detailed.bounds_max.y) > 0.001:
 			_fail("floor contact or seat height differs from stock for %s" % filename)
+			failures += 1
+		if detailed.triangles <= stock.triangles:
+			_fail("default station did not add geometry over explicit stock for %s" % filename)
 			failures += 1
 		# The new frame may be narrower, but must not extend past the original footprint.
 		for axis in [Vector3.AXIS_X, Vector3.AXIS_Z]:

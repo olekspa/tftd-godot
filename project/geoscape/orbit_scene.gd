@@ -21,7 +21,7 @@ func _map_resolution() -> int:
 	return 4096 if _orbit else super._map_resolution()
 
 func _build_world() -> void:
-	if OS.get_environment("TFTD_ORBIT") == "1" and Orbit.read_maps():
+	if OS.get_environment("TFTD_ORBIT") != "0" and Orbit.read_maps():
 		_orbit = Orbit.new()
 	super._build_world()
 	if not _orbit: return

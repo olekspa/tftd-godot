@@ -1,8 +1,12 @@
-# Preview craft from a separate directory
+# Automatic craft selection
 
-To review a replacement hull without overwriting a working model, point
+The game now checks `cache/fidelity/aaa/models` for locally built craft first.
+When the directory is absent or a hull is incomplete, the ordinary craft
+loads as before. There is no automatic download or extra bake at startup.
+
+To review a different folder without overwriting a working model, point
 `TFTD_CRAFT_PREVIEW_DIR` at an absolute directory of locally built GLBs
-before starting Godot. For example, from the repository root in PowerShell:
+before starting Godot. Run these commands from the repository root in PowerShell.
 
 ```powershell
 blender -b --factory-startup --python-exit-code 1 -P tools/blender/craft/build_craft.py -- cache/preview MANTA
@@ -21,8 +25,8 @@ battle map. Launcher, projectile and terrain paths are unchanged.
 
 Each preview needs a nonzero hull volume, `Engine_1` and every numbered
 `Hardpoint_` required by its craft rules. A missing or unusable model falls
-back to the ordinary lookup for that craft. Without the variable the whole
-folder is ignored. Explicit directories passed to `craft_files()` still win.
+back to the ordinary lookup for that craft. Set the variable to `stock`
+to bypass the workshop for comparisons. Explicit directories passed to `craft_files()` still win.
 
 Run `godot --headless --path project --script ../tests/craft_preview.gd` to
 check selection with synthetic hulls. The fixture missing a weapon mount

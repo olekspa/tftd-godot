@@ -1,5 +1,5 @@
 extends SceneTree
-## Compare the ordinary coral bank with an export made with --benthic.
+## Compare the --stock-benthic compatibility export with the detailed default.
 
 func triangles(path: String) -> int:
 	var doc := GLTFDocument.new()

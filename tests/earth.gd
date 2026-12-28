@@ -23,7 +23,7 @@ func run() -> void:
 	var original := OS.get_environment("TFTD_ORBIT")
 	var vs := root.size
 	AudioServer.set_bus_mute(0,true)
-	OS.set_environment("TFTD_ORBIT", "1")
+	OS.unset_environment("TFTD_ORBIT")
 	check(not Orbit.read_maps("user://absent-earth-maps/"),"missing maps must select the basic renderer")
 	var state = Game.new_game()
 	Engine.set_meta("tftd_geo_state",state)
