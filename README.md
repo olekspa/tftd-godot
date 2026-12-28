@@ -94,5 +94,6 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Aquatoid skin and crest](aquatoid/) | 4 |
 | [Gauss weapons and Hydro-Jet Cannon](gauss/) | 8 |
 | [Volcanic terrain](vents/) | 2 |
+| [Triton deck and service hatch](triton/) | 2 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
