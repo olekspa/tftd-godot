@@ -1,8 +1,8 @@
-"""Optional precision hardware for four human marine weapons.
+"""Precision hardware for four human marine weapons in the standard export.
 
 Coordinates use the game's 32 x 48 inventory image, exactly like ``Kit``.
-Every fitting sits inside an existing moulded surface. The regular item
-generators and default output remain unchanged.
+Every fitting sits inside an existing moulded surface and stays within the
+original model bounds.
 """
 
 
@@ -47,18 +47,23 @@ def add_details(k, item):
                   z=3.72, name="Heavy capacitor flute")
         for x in (4.3, 7.7, 10.6):
             k.screw(x, 23.7, 3.08, 0.24, "steel_dark", name="Pressure housing fastener")
+        k.box(8.75, 7.9, 10.25, 15.5, 0.12, "aqua_dark", 0.05,
+              z=3.56, name="Heavy barrel cooling inset")
         for y in (8.1, 10.3, 12.5, 14.7):
-            k.box(2.0, y, 3.0, y + 0.52, 0.14, "steel_dark", 0.05,
-                  z=2.66, name="Heavy barrel cooling cut")
+            k.box(9.0, y, 10.0, y + 0.52, 0.14, "steel_dark", 0.05,
+                  z=3.68, name="Heavy barrel cooling cut")
     elif item == 7:
         # The hydro-jet cannon uses flush rivets around its breech and a finer
         # pressure-valve ring on the outer canister. No tubes extend the shell.
-        for x, y in ((7.2, 17.4), (12.5, 17.4), (7.2, 24.7), (12.5, 24.7)):
-            k.screw(x, y, 2.15, 0.28, "steel_dark", name="Hydro breech fastener")
-        for x in (6.3, 9.9, 13.4):
-            k.box(x, 20.0, x + 1.4, 20.42, 0.12, "steel_dark", 0.05,
-                  z=2.14, name="Pressure readout window")
-        for x in (6.4, 9.8, 13.2):
-            k.screw(x, 42.1, 4.16, 0.27, "steel_dark", name="Canister cap fastener")
+        for x, y, z in ((10.4, 17.4, 3.45), (12.8, 17.4, 4.75),
+                        (17.6, 17.4, 4.75), (20.0, 17.4, 3.45),
+                        (10.4, 24.7, 4.15), (12.8, 24.7, 4.15),
+                        (20.0, 24.7, 4.15), (22.4, 24.7, 4.2)):
+            k.screw(x, y, z, 0.28, "steel_dark", name="Hydro breech fastener")
+        for x, z in ((11.2, 4.12), (13.9, 4.84), (16.6, 4.76)):
+            k.box(x, 20.0, x + 1.0, 20.42, 0.12, "steel_dark", 0.05,
+                  z=z, name="Pressure readout window")
+        for x, z in ((11.5, 3.85), (14.1, 4.25), (16.7, 3.85)):
+            k.screw(x, 42.1, z, 0.27, "steel_dark", name="Canister cap fastener")
     else:
         raise ValueError(f"no detail recipe for item {item:02d}")

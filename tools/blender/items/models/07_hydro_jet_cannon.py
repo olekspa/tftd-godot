@@ -47,7 +47,9 @@ def build(k):
     ring(k, 15.6, 16.9, DR, gold, "band")
     # bolts round the flanges, on the front half
     for y in (4.1, 8.2, 16.25, 22.5):
-        for a in (-60, -25, 10, 45):
+        # Keep the heads on the camera-facing arc so they remain visible as
+        # fasteners seated into the flange instead of reading as loose beads.
+        for a in (-25, -5, 15, 35):
             t = math.radians(a)
             x = DX + (DR + 0.25) * math.sin(t)
             z = (DR + 0.25) * math.cos(t) * SQ
