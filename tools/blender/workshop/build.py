@@ -8,13 +8,20 @@ sys.path.insert(0, str(HERE))
 
 import fleet
 import alien_fleet
+import alien_fleet_w2
+import alien_fleet_w3
+import alien_fleet_w4
+import alien_fleet_w5
 import harbour
 import interiors
 import ruins
 import worker
 from aaa_forge import pack_aaa_glb
 
-FAMILIES = {m.__name__: m.RECIPES for m in (fleet, alien_fleet, worker, harbour, interiors, ruins)}
+FAMILIES = {m.__name__: m.RECIPES for m in (
+    fleet, alien_fleet, alien_fleet_w2, alien_fleet_w3, alien_fleet_w4, alien_fleet_w5,
+    worker, harbour, interiors, ruins,
+)}
 RECIPES = {k: v for bank in FAMILIES.values() for k, v in bank.items()}
 if len(RECIPES) != sum(map(len, FAMILIES.values())):
     raise ValueError("A model has more than one recipe")
