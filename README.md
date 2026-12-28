@@ -1,6 +1,14 @@
 # TFTD Godot
 
-> **Orbital Geoscape preview** · [Build the optional Earth pack and try the controls](docs/geoscape-orbit.md). This source branch is separate from the upstream beta linked below.
+> **Graphics preview** · Source branch for reviewing optional improvements to [rothmich/tftd-godot](https://github.com/rothmich/tftd-godot). The upstream beta download below does not include these changes.
+
+| Try a feature | How to review it |
+| --- | --- |
+| [Orbital Geoscape](docs/geoscape-orbit.md) | Build the optional Earth layers, set `TFTD_ORBIT=1` and switch between satellite, seabed and campaign views. No data downloads during play. |
+| [Air Lock](docs/air-lock.md) | Compare matching Blender views and generate the optional lined dive pool with `hydraulic=1`. |
+| [GLB inspection](docs/mesh-audit.md) | Check generated models for duplicate faces, degenerate triangles and edge topology. The scanner leaves files untouched. |
+
+For a smaller contribution, see the [standalone pointer controls PR](https://github.com/rothmich/tftd-godot/pull/1). The orbital preview uses its own camera implementation. Use one version of the camera at a time.
 
 An unofficial 3D remake of *X-COM: Terror from the Deep* in Godot 4.6 and C++20. Build an underwater base, intercept alien subs and send a squad down the Triton ramp into the dark. The aim is to keep the tension of the original turn-based game while making depth, damage and movement easier to read.
 
