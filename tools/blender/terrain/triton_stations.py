@@ -245,15 +245,16 @@ def _export(path, objects):
     return record
 
 
-def output_dir():
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+def output_dir(args=None):
+    if args is None:
+        args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if len(args) != 1 or not args[0].strip():
         raise ValueError("Pass one dedicated output directory after --; cache/terrain is never used by default")
     return Path(args[0])
 
 
-def main():
-    out = output_dir()
+def main(out=None):
+    out = Path(out) if out is not None else output_dir()
     models = out / "models"
     models.mkdir(parents=True, exist_ok=True)
     results = {}
