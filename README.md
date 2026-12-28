@@ -1,8 +1,10 @@
 # TFTD Godot · visual review
 
-These are project renders and gameplay captures at several stages of development. **Air Lock** shows the optional room change. The orbital renderer, model studies and tactical experiments are separate previews. The inspection tool and the Windows instructions have no visual effect in the game.
+These are project renders and gameplay captures at several stages of development. [Cursor-anchored zoom](pointer/) shows the input change. [Air Lock](room/) shows the optional room change. The orbital renderer, model studies and tactical experiments are separate previews. The inspection tool and the Windows instructions have no visual effect in the game.
 
 [Graphics source](https://github.com/olekspa/tftd-godot/tree/graphics) · [Build and test notes](https://github.com/olekspa/tftd-godot/blob/graphics/docs/graphics-review.md) · [NASA imagery and NOAA ETOPO relief credits](https://github.com/olekspa/tftd-godot/blob/graphics/docs/geoscape-orbit.md#source-imagery-and-relief)
+
+[Controls PR](https://github.com/rothmich/tftd-godot/pull/1) · [Mesh inspection PR](https://github.com/rothmich/tftd-godot/pull/2) · [PowerShell PR](https://github.com/rothmich/tftd-godot/pull/3) · [Air Lock PR](https://github.com/rothmich/tftd-godot/pull/4)
 
 ## Earth from orbit
 
@@ -32,6 +34,7 @@ Open a section below, then select any still for the original pixel dimensions. T
 
 | Section | Views |
 | --- | ---: |
+| [Cursor-anchored zoom](pointer/) | 2 |
 | [Air Lock](room/) | 3 |
 | [Original Geoscape and orbital preview](orbit/) | 10 |
 | [Four views from the graphics branch](preview/) | 4 |
