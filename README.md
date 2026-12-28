@@ -13,6 +13,11 @@
 | [Kelp and seagrass](docs/terrain-benthic.md) | Use the optional folded leaf profiles on ten vegetation tiles. |
 | [Craft preview](docs/craft-preview.md) | Try a hull in an interception or a sub pen without replacing your normal GLBs. |
 | [Blender workshop](tools/blender/workshop/README.md) | Build one of 41 editable craft, crew and scenery models and its individual 4K maps. |
+| [Aquanaut suits](docs/aquanaut-detail.md) | Compare suit contours and fitted hardware on helmeted and land variants. |
+| [Aquatoid skin](docs/aquatoid-detail.md) | Compare the cranial crest, eye sockets and chest in Blender and Vulkan. |
+| [Weapons](docs/weapon-details.md) | Full inventory frames and enlarged details for four weapons. |
+| [Volcanic vents](docs/volcanic-fissures.md) | Follow the new basalt rims on VOLC_15 and VOLC_40. |
+| [Triton deck and hatch](docs/triton_surface_details.md) | Check the deck and roof in the same studio setup. |
 
 [Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). The standard globe includes the [pointer controls](https://github.com/rothmich/tftd-godot/pull/1). The orbital camera activates only with the optional data and switch.
 

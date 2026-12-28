@@ -20,6 +20,10 @@ def main():
     parser.add_argument("--earth", action="store_true", help="requires the full offline Earth pack")
     parser.add_argument("--benthic", action="store_true", help="requires stock and folded leaf exports")
     parser.add_argument("--workshop", action="store_true", help="requires 41 workshop models, built craft and weapons")
+    parser.add_argument("--characters", action="store_true", help="requires all 26 generated TCR files")
+    parser.add_argument("--weapons", action="store_true", help="requires both four-weapon exports")
+    parser.add_argument("--vents", action="store_true", help="requires both volcanic terrain banks")
+    parser.add_argument("--triton", action="store_true", help="requires deck and hatch comparison sets")
     args = parser.parse_args()
     LOGS.mkdir(parents=True, exist_ok=True)
     failures = []
@@ -83,6 +87,32 @@ def main():
             args.godot, "--headless", "--path", "project", "--script", "../tests/benthic.gd",
             "--", str(ROOT / "cache/stock"), str(ROOT / "cache/benthic"),
         ], r"^Benthic comparison 70 tiles, FAILS=0$")
+    if args.characters:
+        for bank, count in (("aquanaut", 24), ("aquatoid", 2)):
+            check(bank, [
+                sys.executable, "tools/blender/check_creature_detail.py", bank, "--godot", args.godot,
+            ], rf"^Verified {count} {bank} meshes$")
+    if args.weapons:
+        check("weapon-details", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/weapon_details.gd",
+            "--", str(ROOT / "cache/weapons-stock/models"), str(ROOT / "cache/weapons-detail/models"),
+        ], r"^Weapon detail checks FAILS=0$")
+    if args.vents:
+        check("volcanic-fissures", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/volcanic_fissures.gd",
+            "--", str(ROOT / "cache/volcanic-stock"), str(ROOT / "cache/volcanic-fissured"),
+        ], r"^VOLCANIC BANK 78 models, 9 changed, FAILS=0$")
+        check("volcanic-geometry", [
+            sys.executable, "tools/blender/audit_meshes.py", "cache/volcanic-fissured", "--strict",
+        ], r'^\s*"errors": 0$')
+    if args.triton:
+        check("triton-detail", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/triton_detail.gd",
+            "--", str(ROOT / "cache/triton-stock/models"), str(ROOT / "cache/triton-detailed/models"),
+        ], r"^PASS Triton detail regression$")
+        check("triton-detail-geometry", [
+            sys.executable, "tools/blender/audit_meshes.py", "cache/triton-detailed/models", "--strict",
+        ], r'^\s*"errors": 0$')
     if args.workshop:
         check("workshop", [
             args.godot, "--headless", "--path", "project",
