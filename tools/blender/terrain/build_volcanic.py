@@ -4,10 +4,13 @@ from mathutils import Vector
 from pathlib import Path
 import sys
 from mathutils import noise
-# blender -b --factory-startup -P build_volcanic.py -- <models_dir> [library.blend]
+# blender -b --factory-startup -P build_volcanic.py -- <models_dir> [library.blend] [--stock-vents]
 args=sys.argv[sys.argv.index('--')+1:]
-FISSURED='--fissured' in args
-if FISSURED: args.remove('--fissured')
+# Retain --fissured for existing export commands.
+if '--stock-vents' in args and '--fissured' in args:
+    raise SystemExit('Choose one vent profile')
+FISSURED='--stock-vents' not in args
+args=[arg for arg in args if arg not in ('--fissured','--stock-vents')]
 dest=Path(args[0]).resolve()
 dest.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
