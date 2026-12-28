@@ -4,11 +4,11 @@ from mathutils import Vector
 from pathlib import Path
 import sys
 from mathutils import noise
-# blender -b --factory-startup -P build_coral.py -- <models_dir> [library.blend] [--relief]
-# See docs/reef_relief.md for the opt-in variant and matching comparison renders.
+# blender -b --factory-startup -P build_coral.py -- <models_dir> [library.blend] [--stock-relief | --relief]
+# The detailed relief is the standard export. Pass --stock-relief for the earlier contour.
 args=sys.argv[sys.argv.index('--')+1:]
-REEF_RELIEF='--relief' in args
-args=[arg for arg in args if arg!='--relief']
+REEF_RELIEF='--stock-relief' not in args
+args=[arg for arg in args if arg not in ('--relief','--stock-relief')]
 dest=Path(args[0]).resolve()
 dest.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -553,4 +553,3 @@ if len(args)>1:
             view.region_3d.view_distance=31
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(args[1]).resolve()),compress=True)
-
