@@ -40,6 +40,20 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 | --- | --- |
 | ![CORAL_10 · Limestone · stock](reef/coral-before.jpg) | ![CORAL_10 · Limestone · optional relief](reef/coral-after.jpg) |
 
+## New model comparisons
+
+| Upstream | Workshop |
+| --- | --- |
+| ![Barracuda · Upstream](workshop/craft-barracuda-before.jpg) | ![Barracuda · Workshop](workshop/craft-barracuda-after.jpg) |
+
+| Upstream | Workshop |
+| --- | --- |
+| ![Base worker · Upstream](workshop/worker-before.jpg) | ![Base worker · Workshop](workshop/worker-after.jpg) |
+
+| Upstream | Folded blades |
+| --- | --- |
+| ![Kelp · Upstream](kelp/weeds-03-before.jpg) | ![Kelp · Folded blades](kelp/weeds-03-after.jpg) |
+
 ## Browse the captures
 
 Open a section below, then select any still for the original pixel dimensions. The JPEGs use lossy compression. The video files contain no audio.
@@ -63,5 +77,11 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Unit close-ups](details/) | 27 |
 | [Campaign and tactical views](field/) | 8 |
 | [Tactical rendering trials](rendering/) | 9 |
+| [Kelp and seagrass](kelp/) | 2 |
+| [Fresh workshop builds](workshop/) | 7 |
+| [Fleet and base worker](ships/) | 14 |
+| [Harbour equipment and furniture](quay/) | 22 |
+| [Alien interiors](interior/) | 30 |
+| [Ruins, wreckage and island scenery](sunken/) | 16 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
