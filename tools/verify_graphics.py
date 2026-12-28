@@ -15,6 +15,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default="godot", help="Godot 4.6.3 executable")
     parser.add_argument("--air-lock", action="store_true", help="requires both room variants")
+    parser.add_argument("--seats", action="store_true", help="requires both Triton seat sets")
+    parser.add_argument("--reef", action="store_true", help="requires stock and relief terrain sets")
     parser.add_argument("--earth", action="store_true", help="requires the full offline Earth pack")
     args = parser.parse_args()
     LOGS.mkdir(parents=True, exist_ok=True)
@@ -22,11 +24,12 @@ def main():
 
     def check(label, command, success, orbit=False, overview=False):
         env = dict(os.environ, TFTD_ORBIT=str(int(orbit)), TFTD_EARTH_8K=str(int(overview)))
+        env.pop("TACTICAL_ZOOM_CAPTURE_DIR", None)
         log = LOGS / (label + ".log")
         try:
             with log.open("wb") as output:
                 result = subprocess.run(command, cwd=ROOT, env=env, stdout=output,
-                                        stderr=subprocess.STDOUT, timeout=240)
+                                        stderr=subprocess.STDOUT, timeout=240, check=False)
         except (OSError, subprocess.TimeoutExpired) as exc:
             print(f"{label} failed to run: {exc}")
             failures.append(label)
@@ -47,16 +50,38 @@ def main():
 
     check("mesh-audit", [sys.executable, "tests/audit_meshes.py"], r"^OK$")
     scene("geoscape", r"^FAILS=0$")
+    scene("geoscape_pointer", r"^Geoscape pointer: \d+ checks, 0 failures$")
+    scene("sonar_controls", r"^FIVE SECOND PASS$")
+    scene("base_raid", r"^CINEMATIC AND AUDIO PASS$")
     scene("campaign_start", r"^NEW GAME AND SERVICE PASS$")
+    scene("alien_turn_restart", r"^FAILS=0$")
+    scene("tactical_inspection_zoom", r"^TACTICAL INSPECTION ZOOM \d+ checks, FAILS=0$")
     if args.air_lock:
         scene("air_lock_variants", r"^Air Lock comparison PASS$")
+    if args.seats:
+        models = ROOT / "cache/triton-seat-review"
+        check("triton-stations", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/triton_stations.gd",
+            "--", str(models / "stock/models"), str(models / "detailed/models"),
+        ], r"^TRITON_STATIONS=PASS$")
+        check("triton-geometry", [
+            sys.executable, "tools/blender/audit_meshes.py", str(models / "detailed/models"), "--strict",
+        ], r'^\s*"files": \{')
+    if args.reef:
+        check("reef-relief", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/reef_relief.gd",
+            "--", str(ROOT / "cache/reef-stock"), str(ROOT / "cache/reef-relief"),
+        ], r"^REEF RELIEF 70 GLBs, FAILS=0$")
     if args.earth:
+        check("earth-pages", [sys.executable, "tests/earth_pages.py"], r"^OK$")
         scene("earth", r"^Earth \d+ checks FAILS=0$", True, True)
         scene("earth", r"^Earth \d+ checks FAILS=0$", True)
         scene("earth_mouse", r"^Mouse \d+ checks FAILS=0$", True)
         scene("earth_cities", r"^earth_cities: .* checks passed$", True)
         scene("earth_planet", r"^PLANET .* FAILS=0$", True)
         scene("geoscape", r"^FAILS=0$", True)
+        scene("sonar_controls", r"^FIVE SECOND PASS$", True)
+        scene("base_raid", r"^CINEMATIC AND AUDIO PASS$", True)
     return int(bool(failures))
 
 

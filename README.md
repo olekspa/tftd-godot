@@ -7,8 +7,11 @@
 | [Orbital Geoscape](docs/geoscape-orbit.md) | Build the optional Earth layers, set `TFTD_ORBIT=1` and switch between satellite, seabed and campaign views. No data downloads during play. |
 | [Air Lock](docs/air-lock.md) | Compare matching Blender views and generate the optional lined dive pool with `hydraulic=1`. |
 | [GLB inspection](docs/mesh-audit.md) | Check generated models for duplicate faces, degenerate triangles and edge topology. The scanner leaves files untouched. |
+| [Tactical camera](docs/tactical-inspection-zoom.md) | Hold Ctrl and scroll over the isometric battlefield to inspect a location at up to 4×. Home restores 1×. |
+| [Triton seats](docs/triton-stations.md) | Compare two optional crew stations with their stock counterparts. Both versions can be built in separate directories. |
+| [Reef relief](docs/reef_relief.md) | Compare 36 limestone and rock variants with the original terrain at the same triangle count. |
 
-[Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). For the smaller input change, see the [standalone pointer controls PR](https://github.com/rothmich/tftd-godot/pull/1). The orbital preview uses its own camera implementation. Use one version of the camera at a time.
+[Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). The standard globe includes the [pointer controls](https://github.com/rothmich/tftd-godot/pull/1). The orbital camera activates only with the optional data and switch.
 
 An unofficial 3D remake of *X-COM: Terror from the Deep* in Godot 4.6 and C++20. Build an underwater base, intercept alien subs and send a squad down the Triton ramp into the dark. The aim is to keep the tension of the original turn-based game while making depth, damage and movement easier to read.
 
