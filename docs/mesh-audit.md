@@ -9,7 +9,7 @@ python tools/blender/audit_meshes.py cache/terrain/models > cache/terrain-audit.
 python tools/blender/audit_meshes.py cache/base/models --strict > cache/rooms-audit.json
 ```
 
-Every row identifies a relative file name and SHA-256. Compare the same files across revisions and use the mesh index and name to find the relevant part in Blender. The tool returns a nonzero status for missing inputs or unreadable geometry. With `--strict` it also fails on duplicate or zero-area triangles.
+Each readable file has a relative name and SHA-256. Compare the same files across revisions and use the mesh index and name to find the relevant part in Blender. The tool records unreadable files under `error` and continues with the rest of the folder. It returns a nonzero status for missing inputs or unreadable geometry. With `--strict` it also fails on duplicate or zero-area triangles.
 
 | Finding | Interpretation |
 | --- | --- |

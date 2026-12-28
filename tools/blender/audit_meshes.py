@@ -14,6 +14,12 @@ from pathlib import Path
 import numpy as np
 
 
+def record(value, label):
+    if not isinstance(value, dict):
+        raise ValueError(f"expected a JSON object for {label}")
+    return value
+
+
 def unpack(data):
     if len(data) < 28 or struct.unpack_from("<4sII", data) != (b"glTF", 2, len(data)):
         raise ValueError("invalid GLB 2 header or length")
@@ -28,9 +34,9 @@ def unpack(data):
             raise ValueError("invalid chunk type, length or padding")
         chunks.append(data[offset : offset + length])
         offset += length
-    doc = json.loads(chunks[0])
+    doc = record(json.loads(chunks[0]), "document")
     (buf,) = doc["buffers"]
-    size = buf["byteLength"]
+    size = record(buf, "buffer")["byteLength"]
     if "uri" in buf or not 0 <= len(chunks[1]) - size <= 3:
         raise ValueError("expected one embedded buffer")
     return doc, chunks[1][:size]
@@ -39,12 +45,12 @@ def unpack(data):
 def attribute(doc, data, index, position):
     if not 0 <= index < len(doc["accessors"]):
         raise ValueError("invalid accessor index")
-    acc = doc["accessors"][index]
+    acc = record(doc["accessors"][index], "accessor")
     if "sparse" in acc or acc.get("normalized") or "bufferView" not in acc:
         raise ValueError("expected a dense, uncompressed accessor")
     if not 0 <= acc["bufferView"] < len(doc["bufferViews"]):
         raise ValueError("invalid buffer view index")
-    view = doc["bufferViews"][acc["bufferView"]]
+    view = record(doc["bufferViews"][acc["bufferView"]], "buffer view")
     if view["buffer"] != 0 or view.get("extensions"):
         raise ValueError("external or compressed view")
     if position:
@@ -97,7 +103,8 @@ def topology(points, faces):
 def inspect_mesh(doc, data, mesh):
     vertices, faces = [], []
     offset = 0
-    for part in mesh["primitives"]:
+    for part in record(mesh, "mesh")["primitives"]:
+        record(part, "primitive")
         if part.get("mode", 4) != 4 or "KHR_draco_mesh_compression" in part.get("extensions", {}):
             raise ValueError("expected uncompressed triangles")
         points = attribute(doc, data, part["attributes"]["POSITION"], True)
