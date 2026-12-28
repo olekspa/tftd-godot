@@ -3,11 +3,11 @@
 import argparse
 import json
 
+import ispc_texcomp as bc
 import numpy as np
+import texture2ddecoder as decoder
 from earth_regions import REGION_DIR, TILE, sha256
 from PIL import Image
-import ispc_texcomp as bc
-import texture2ddecoder as decoder
 
 SIZE = 2 * TILE
 SLOPE = REGION_DIR / "normal.bc5"

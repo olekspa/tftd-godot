@@ -93,10 +93,12 @@ def mips(base):
     return buf
 
 
-def page(i, check=None):
+def page(i, *, verify, check=None):
     path = OUT / f"{i:04}.rh.zst"
+    if verify and (not isinstance(check, dict) or check.get("file") != path.name):
+        raise ValueError(f"Missing or misplaced page record for {path.name}")
     src = padded(i)
-    if check is None:
+    if not verify:
         tmp = path.with_suffix(".part")
         tmp.write_bytes(imagecodecs.zstd_encode(mips(src), level=2))
         tmp.replace(path)
@@ -107,7 +109,7 @@ def page(i, check=None):
                 f"Page {i} differs from NOAA or its neighbouring guard band"
             )
     info = {"file": path.name, "bytes": path.stat().st_size, "sha256": digest(path)}
-    if check and info != check:
+    if verify and info != check:
         raise ValueError(f"Invalid digest for {path}")
     return info
 
@@ -145,11 +147,20 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "world.json"
     recorded = json.loads(path.read_text(encoding="utf8")) if args.verify else None
+    if args.verify:
+        entries = recorded.get("pages") if isinstance(recorded, dict) else None
+        if not isinstance(entries, list) or len(entries) != TOTAL:
+            raise ValueError(f"Expected {TOTAL} terrain pages in {path}")
+        for i, item in enumerate(entries):
+            if not isinstance(item, dict) or item.get("file") != f"{i:04}.rh.zst":
+                raise ValueError(f"Invalid terrain page {i} in {path}")
     sources = pool_map(288, args.workers, lambda i: stage(i, args.wait), "NOAA tiles")
     pages = pool_map(
         TOTAL,
         args.workers,
-        lambda i: page(i, recorded["pages"][i] if recorded else None),
+        lambda i: page(
+            i, verify=args.verify, check=recorded["pages"][i] if args.verify else None
+        ),
         "Terrain pages",
     )
     report = {

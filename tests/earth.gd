@@ -117,6 +117,17 @@ func run() -> void:
 	root.add_child(scene)
 	await frames()
 	check(scene._orbit == null and scene._panel.visible and scene._globe.mesh.radial_segments == 192,"classic fallback")
+	check(scene._navigation == null and scene._orbit_panel == null,"no orbital camera or controls when disabled")
+	scene._zoom(.001)
+	check(is_equal_approx(scene._dist,1.35),"classic minimum distance")
+	scene._zoom(100.)
+	check(is_equal_approx(scene._dist,6.),"classic maximum distance")
+	check(scene._marker_radius()==22.,"classic click target")
+	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_T
+	toggle.pressed = true
+	root.push_input(toggle,true)
+	check(not scene._tilted and is_equal_approx(scene._dist,6.),"classic camera ignores tilt")
 	scene.queue_free()
 	root.size = vs
 	OS.set_environment("TFTD_ORBIT", original)

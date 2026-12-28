@@ -3,13 +3,12 @@
 import argparse
 import hashlib
 import json
-
-import numpy as np
-from PIL import Image
 from pathlib import Path
 
 import ispc_texcomp as bc
+import numpy as np
 import texture2ddecoder as decoder
+from PIL import Image
 
 CACHE = Path(__file__).resolve().parents[2] / "cache"
 

@@ -81,9 +81,11 @@ $env:TFTD_ORBIT = '1'
 godot --path project
 ```
 
-For the 8K overview without regional or worldwide streaming, also set `$env:TFTD_EARTH_8K = '1'` before launching. To return to the ordinary globe, set `$env:TFTD_ORBIT = '0'`. None of these switches change a saved campaign. This branch includes the preview camera controls even when the original map is used.
+For the 8K overview without regional or worldwide streaming, also set `$env:TFTD_EARTH_8K = '1'` before launching. To return to the ordinary globe, set `$env:TFTD_ORBIT = '0'`. None of these switches change a saved campaign. The original map keeps its own camera, marker selection, zoom limits and controls. The orbital camera is created only when the optional renderer loads.
 
 ## Regression checks
+
+After installing the Python dependencies, run `python tests/earth_pages.py` to test date-line wrapping, polar borders, mipmaps, compression and invalid manifests on small synthetic grids without downloading any imagery. Verification uses temporary files for those fixtures. For the real pack, `earth_planet.py --verify` rewrites the intermediate half-float grids in the cache and compares the installed pages without replacing them.
 
 With the full pack built and low-memory mode off, run each command from the checkout root. The planet test uses the 15 arc-second page data. Tests use synthetic input. They check camera state and map data, and a rendered check is still needed for shader appearance.
 
