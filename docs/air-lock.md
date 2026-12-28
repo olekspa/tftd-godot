@@ -18,7 +18,7 @@ blender -b --factory-startup --python-exit-code 1 --python tools/blender/base/bu
 godot --headless --path project --script ../tests/air_lock_variants.gd
 ```
 
-Run the Godot check after building and importing the project. It loads both GLBs and compares the transforms of 21 named nodes. Triangle counts must change only for `Room` and `Shell_Roof`. It does not simulate crew movement or evaluate appearance in the campaign.
+Run the Godot check after building and importing the project. It loads both GLBs and compares the transforms of 21 named nodes. The room and removable roof must gain triangles. Door and water triangles must keep their original coordinates. The check does not simulate crew movement or evaluate appearance in the campaign.
 
 | Blender 5.3.1 export | Default | Lined |
 | --- | ---: | ---: |
@@ -28,4 +28,4 @@ Run the Godot check after building and importing the project. It loads both GLBs
 | Edges used by three or more faces | 89 | 54 |
 | Duplicate or zero-area triangles | 0 | 0 |
 
-Topology counts use the [mesh inspection tool](https://github.com/olekspa/tftd-godot/tree/tools/mesh-audit) on each generated folder. The count includes open sheets and intentional contacts elsewhere in the room. The model has not been certified watertight.
+For the edge counts, weld identical vertex positions across material and UV splits within each mesh. Count the incident triangles on each undirected edge. Open sheets and intentional contacts elsewhere in the room contribute to these counts. The model has not been certified watertight.

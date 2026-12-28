@@ -1,7 +1,5 @@
 # TFTD Godot
 
-> **Air Lock model preview** · [Compare the two Blender exports and reproduce the check](docs/air-lock.md). The option is off by default.
-
 An unofficial 3D remake of *X-COM: Terror from the Deep* in Godot 4.6 and C++20. Build an underwater base, intercept alien subs and send a squad down the Triton ramp into the dark. The aim is to keep the tension of the original turn-based game while making depth, damage and movement easier to read.
 
 **[Download the Windows x64 beta](https://github.com/rothmich/tftd-godot/releases/download/v0.1.0-beta.6/TFTD-Godot-Win64-Setup.exe)** · [Release notes and checksum](https://github.com/rothmich/tftd-godot/releases/tag/v0.1.0-beta.6) · [Report a bug](https://github.com/rothmich/tftd-godot/issues/new)
@@ -33,6 +31,8 @@ Damage from an interception carries over to the crash site. On the ground, floor
 ## Rebuilt terrain
 
 The map blocks are drawn with the project's own Blender terrain library. Some tiles still use fallback artwork.
+
+For a base room example, [compare the original and lined Air Lock](docs/air-lock.md) and build either version with Blender.
 
 | Island building | Underwater ruins |
 | --- | --- |

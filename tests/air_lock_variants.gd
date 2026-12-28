@@ -27,13 +27,20 @@ func _initialize() -> void:
 				push_error("Missing or displaced node " + label)
 				ok = false
 				continue
-			if a is MeshInstance3D and b is MeshInstance3D:
-				var changed: bool = a.mesh.get_faces().size() != b.mesh.get_faces().size()
-				if changed != (label in ["Room", "Shell_Roof"]):
-					push_error("Unexpected geometry change for " + label)
-					ok = false
-			elif not label.begins_with("Light_") and not label.begins_with("Spot_"):
+			if label.begins_with("Light_") or label.begins_with("Spot_"):
+				continue
+			if not a is MeshInstance3D or not b is MeshInstance3D or not a.mesh or not b.mesh:
 				push_error("Missing mesh for " + label)
+				ok = false
+				continue
+			var before: PackedVector3Array = a.mesh.get_faces()
+			var after: PackedVector3Array = b.mesh.get_faces()
+			if label in ["Room", "Shell_Roof"]:
+				if before.is_empty() or after.size() <= before.size():
+					push_error("Expected additional lining geometry on " + label)
+					ok = false
+			elif before.is_empty() or before != after:
+				push_error("Door or water geometry changed on " + label)
 				ok = false
 	if original: original.free()
 	if lined: lined.free()
