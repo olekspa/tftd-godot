@@ -1,0 +1,92 @@
+# Blender model workshop
+
+Build and inspect one model or an entire family without changing the playable
+model cache. Everything generated here goes under `cache/fidelity/aaa`. No game
+installation, texture download, renderer fork or Blender add-on is needed.
+The normal build does not run these tools.
+
+| Selector | Models | Source |
+| --- | ---: | --- |
+| `fleet` | 6 | [Barracuda, Manta, Hammerhead, Leviathan, Escort and Survey Ship](fleet.py) |
+| `worker` | 1 | [Base technician with separate arm, head and body pivots](worker.py) |
+| `harbour` | 11 | [Crane, dock equipment, pipes and furniture](harbour.py) |
+| `interiors` | 15 | [Stasis pods, consoles, power equipment and doors](interiors.py) |
+| `ruins` | 8 | [Monuments, island vegetation and wreckage](ruins.py) |
+
+## Build a single model
+
+Run from the repository root. The geometry step uses Blender's bundled
+Python. The bake step uses a separate 64-bit Python environment and a C++17
+compiler. Windows testing used Blender 5.3.1, Python 3.12, the Visual Studio
+2022 C++ workload and Godot 4.6.3. The compiler helper also accepts g++ or
+clang++ on PATH. Those compilers have not been tested here.
+
+```powershell
+python -m venv cache/model-env
+$py = "cache/model-env/Scripts/python.exe"
+$tool = "tools/blender/workshop"
+& $py -m pip install numpy scipy Pillow embreex
+& $py "$tool/build.py" list
+blender -b --factory-startup --python-exit-code 1 -P "$tool/build.py" -- stage Craft_MANTA
+& $py "$tool/build.py" bake Craft_MANTA
+godot --headless --path project --script "../$tool/verify.gd" -- Craft_MANTA
+```
+
+Replace `Craft_MANTA` in both build commands with a family, a list of exact
+keys or `all`. Pass exact keys to the Godot check, or use `all` to require
+the complete set of 41. Avoid concurrent bakes into one directory because
+the manifest is shared. Allow several GB of free space for a complete build.
+The 41 final GLBs alone occupied about 652 MiB on the test machine.
+
+- **Stage** saves editable scenes to `blend/` and triangulated arrays to
+  `stage/`. The Python recipes are canonical. Save manual Blender experiments
+  under other names before staging again. The baker reads the arrays and
+  does not automatically pick up edits to a saved scene.
+- **Bake** compiles a local raster helper on first use, calculates ambient
+  occlusion with Embree and unwraps the opaque parts of each model. It
+  writes 4096 × 4096 base color, tangent normal and combined occlusion,
+  roughness and metalness maps. Emissive models get a fourth map. Glass
+  may use a separate material. PNGs in `textures/` are embedded in
+  `models/<key>.glb`. The manifest records hashes, bounds and coverage.
+- **Verify** imports the GLBs into Godot, checks bound textures, validates
+  the manifest hash and compares the crew and craft hierarchies against
+  [the attachment coordinates](anchors.json). Coverage checks reject
+  repeated samples at texture resolution. They do not certify the absence
+  of every subpixel UV overlap, intersection between parts or gameplay
+  clearance issue.
+
+Run `& $py "$tool/test_raster.py"` to exercise a shared diagonal across
+two raster bands, reversed winding and deliberate double coverage.
+
+## Compare two versions
+
+Generate the upstream hull into a separate directory, then render both
+versions with the same Cycles camera and lights.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/craft/build_craft.py -- cache/stock/models MANTA
+blender -b --factory-startup --python-exit-code 1 -P "$tool/compare.py" -- cache/stock/models/Craft_MANTA.glb cache/fidelity/aaa/models/Craft_MANTA.glb cache/pairs
+```
+
+The result is a studio review pair. The workshop leaves the stock loaders,
+terrain rules, collision, saved games and local assets alone. Compare the
+model in its intended context before adopting it. The studio lights and PBR
+materials can look different under the game's terrain shader.
+
+## Sources
+
+The assemblies, finishes and hardware were developed with AI assistance.
+The 24 reusable hardware inputs in [machined](machined/) are small, untextured
+meshes paired with their editable Rattle Blender CSG recipes. The included
+GLBs let ordinary Blender use the parts directly. To reproduce a part with
+the optional Rattle CLI, run, for example,
+
+```powershell
+rattle-blender eval --json --out cache/dive_gauge.glb tools/blender/workshop/machined/dive_gauge.pipe
+```
+
+The anchor list describes the model interface, including named hardpoints,
+engine markers and worker pivots. The four player craft and worker layouts
+were checked against this repository's Blender generators. The two alien
+craft have their own preview layouts. No stock mesh buffers, original game
+data or external texture packs are included.
