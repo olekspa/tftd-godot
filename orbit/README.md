@@ -2,7 +2,7 @@
 
 # Original Geoscape and orbital preview
 
-Compare the campaign globe and the optional renderer. The last pair compares two iterations of the seabed. Only the separate orbital branch changes the Earth artwork.
+Compare the campaign globe and the optional renderer. The last pair compares two iterations of the seabed. The orbital option changes the Earth artwork. The classic map remains available.
 
 [NASA imagery and NOAA ETOPO relief credits](https://github.com/olekspa/tftd-godot/blob/graphics/docs/geoscape-orbit.md#source-imagery-and-relief)
 
