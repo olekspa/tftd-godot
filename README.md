@@ -1,5 +1,7 @@
 # TFTD Godot
 
+> **Orbital Geoscape preview** · [Build the optional Earth pack and try the controls](docs/geoscape-orbit.md). This source branch is separate from the upstream beta linked below.
+
 An unofficial 3D remake of *X-COM: Terror from the Deep* in Godot 4.6 and C++20. Build an underwater base, intercept alien subs and send a squad down the Triton ramp into the dark. The aim is to keep the tension of the original turn-based game while making depth, damage and movement easier to read.
 
 **[Download the Windows x64 beta](https://github.com/rothmich/tftd-godot/releases/download/v0.1.0-beta.6/TFTD-Godot-Win64-Setup.exe)** · [Release notes and checksum](https://github.com/rothmich/tftd-godot/releases/tag/v0.1.0-beta.6) · [Report a bug](https://github.com/rothmich/tftd-godot/issues/new)
@@ -49,7 +51,7 @@ Use Godot 4.6.3, a C++20 compiler, Python 3, CMake, Ninja and Git. From the repo
 ```sh
 git clone https://github.com/godotengine/godot-cpp.git thirdparty/godot-cpp
 git -C thirdparty/godot-cpp checkout 7d69bf214ce5f4bd2a75ce9047f606bdd536e679
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGODOTCPP_API_VERSION=4.6
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DGODOTCPP_API_VERSION=4.6"
 cmake --build build -j
 godot --headless --editor --path project --import
 ```
