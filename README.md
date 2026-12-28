@@ -106,5 +106,7 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Volcanic terrain](vents/) | 2 |
 | [Triton deck and service hatch](triton/) | 2 |
 | [Unit models in battle](deployment/) | 3 |
+| [Alien craft components](ufo/) | 2 |
+| [Battlefield connectivity](routes/) | 1 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
