@@ -110,5 +110,7 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Battlefield connectivity](routes/) | 1 |
 | [Survey Ship corner posts](posts/) | 2 |
 | [Alien hull and lift](hatches/) | 1 |
+| [Laboratory scanner optics](scanner/) | 1 |
+| [Gillman, Lobster Man and Tasoth](species/) | 6 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
