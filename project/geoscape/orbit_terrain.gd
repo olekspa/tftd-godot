@@ -32,14 +32,40 @@ var _gpu := false
 var uploads := 0
 var _dirty := true
 
+static func _read_manifest(folder: String) -> Dictionary:
+	var path := ProjectSettings.globalize_path(folder.path_join("planet/world.json"))
+	var file := FileAccess.open(path,FileAccess.READ)
+	if not file or file.get_length()>2*1024*1024: return {}
+	var parser := JSON.new()
+	if parser.parse(file.get_as_text())!=OK: return {}
+	var value = parser.data
+	if not value is Dictionary: return {}
+	if value.get("version") != 1 or value.get("core") != CORE or value.get("border") != BORDER:
+		return {}
+	if value.get("cols") != COLS or value.get("rows") != ROWS or value.get("page_bytes") != BYTES:
+		return {}
+	var entries = value.get("pages")
+	if not entries is Array or entries.size()!=COLS*ROWS: return {}
+	for i in entries.size():
+		var item = entries[i]
+		if not item is Dictionary or item.get("file") != "%04d.rh.zst" % i: return {}
+		var size = item.get("bytes")
+		if typeof(size) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(size)):
+			return {}
+		if int(size)!=size or size<1 or size>BYTES+65536: return {}
+		var digest = item.get("sha256")
+		if not digest is String or digest.length()!=64: return {}
+		for character in digest.to_lower():
+			if character not in "0123456789abcdef": return {}
+	return value
+
 static func available(folder: String) -> bool:
-	return OS.get_environment("TFTD_EARTH_8K") != "1" and FileAccess.file_exists(ProjectSettings.globalize_path(folder.path_join("planet/world.json")))
+	return OS.get_environment("TFTD_EARTH_8K") != "1" and not _read_manifest(folder).is_empty()
 
 func setup(folder: String, surface: ShaderMaterial) -> bool:
+	var meta := _read_manifest(folder)
+	if meta.is_empty(): return false
 	_source = ProjectSettings.globalize_path(folder.path_join("planet"))
-	var meta = JSON.parse_string(FileAccess.get_file_as_string(_source.path_join("world.json")))
-	if not meta is Dictionary or meta.get("version") != 1 or meta.get("core") != CORE or meta.get("border") != BORDER or meta.get("cols") != COLS or meta.get("rows") != ROWS or meta.get("page_bytes") != BYTES or meta.get("pages",[]).size()!=COLS*ROWS:
-		return false
 	_entries = meta.pages
 	_surface = surface
 	_gpu = RenderingServer.get_rendering_device()!=null
@@ -49,9 +75,12 @@ func setup(folder: String, surface: ShaderMaterial) -> bool:
 		var layers: Array[Image] = []
 		layers.resize(CAPACITY)
 		layers.fill(empty)
-		_pages = Texture2DArray.new()
-		if _pages.create_from_images(layers)!=OK: return false
-		_table = ImageTexture.create_from_image(Image.create(COLS,ROWS,false,Image.FORMAT_RGBA8))
+		var pages := Texture2DArray.new()
+		if pages.create_from_images(layers)!=OK: return false
+		_pages = pages
+		var table := ImageTexture.create_from_image(Image.create(COLS,ROWS,false,Image.FORMAT_RGBA8))
+		if not table: return false
+		_table = table
 		_surface.set_shader_parameter("planet_dem",_pages)
 		_surface.set_shader_parameter("planet_index",_table)
 	return _thread.start(_reader)==OK
@@ -87,7 +116,10 @@ func _reader() -> void:
 		var file := FileAccess.open(path,FileAccess.READ)
 		if file and file.get_length()==int(item.bytes) and file.get_length()<=BYTES+65536:
 			var compressed := file.get_buffer(file.get_length())
-			data = compressed.decompress(BYTES,FileAccess.COMPRESSION_ZSTD)
+			var hasher := HashingContext.new()
+			if hasher.start(HashingContext.HASH_SHA256)==OK and hasher.update(compressed)==OK:
+				if hasher.finish().hex_encode()==str(item.sha256).to_lower():
+					data = compressed.decompress(BYTES,FileAccess.COMPRESSION_ZSTD)
 		_mutex.lock()
 		_working = -1
 		_ready_pages.append([key,data])
