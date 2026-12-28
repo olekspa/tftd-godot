@@ -42,6 +42,10 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 
 ## New model comparisons
 
+| Godot · original | Godot · preview |
+| --- | --- |
+| ![Manta · Godot · original](hangar/manta-before.jpg) | ![Manta · Godot · preview](hangar/manta-after.jpg) |
+
 | Upstream | Workshop |
 | --- | --- |
 | ![Barracuda · Upstream](workshop/craft-barracuda-before.jpg) | ![Barracuda · Workshop](workshop/craft-barracuda-after.jpg) |
@@ -77,6 +81,7 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Unit close-ups](details/) | 27 |
 | [Campaign and tactical views](field/) | 8 |
 | [Tactical rendering trials](rendering/) | 9 |
+| [Interception hulls in Godot](hangar/) | 2 |
 | [Kelp and seagrass](kelp/) | 2 |
 | [Fresh workshop builds](workshop/) | 7 |
 | [Fleet and base worker](ships/) | 14 |
