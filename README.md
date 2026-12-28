@@ -1,6 +1,6 @@
 # TFTD Godot · visual review
 
-These are project renders and gameplay captures at several stages of development. [Cursor-anchored zoom](pointer/) shows the input change. [Air Lock](room/) shows the optional room change. The orbital renderer, model studies and tactical experiments are separate previews. The inspection tool and the Windows instructions have no visual effect in the game.
+These are project renders and gameplay captures at several stages of development. [Cursor-anchored zoom](pointer/) shows the input change. [Air Lock](room/) shows the optional room change. The orbital renderer, model studies and tactical experiments are separate previews. The inspection tool and the [Windows build check](windows/) leave game visuals unchanged.
 
 [Graphics source](https://github.com/olekspa/tftd-godot/tree/graphics) · [Build and test notes](https://github.com/olekspa/tftd-godot/blob/graphics/docs/graphics-review.md) · [NASA imagery and NOAA ETOPO relief credits](https://github.com/olekspa/tftd-godot/blob/graphics/docs/geoscape-orbit.md#source-imagery-and-relief)
 
@@ -35,6 +35,7 @@ Open a section below, then select any still for the original pixel dimensions. T
 | Section | Views |
 | --- | ---: |
 | [Cursor-anchored zoom](pointer/) | 2 |
+| [Windows build verification](windows/) | 1 |
 | [Air Lock](room/) | 3 |
 | [Original Geoscape and orbital preview](orbit/) | 10 |
 | [Four views from the graphics branch](preview/) | 4 |
