@@ -4,8 +4,8 @@ from mathutils import Vector
 from pathlib import Path
 import sys
 from mathutils import noise
-# blender -b --factory-startup -P build_coral.py -- <models_dir> [library.blend] [--stock-relief | --relief]
-# The detailed relief is the standard export. Pass --stock-relief for the earlier contour.
+# blender -b --factory-startup -P build_coral.py -- <models_dir> [library.blend] [--stock-relief] [--stock-benthic]
+# The detailed relief and folded kelp are the standard export. The legacy positive switches still work.
 args=sys.argv[sys.argv.index('--')+1:]
 REEF_RELIEF='--stock-relief' not in args
 args=[arg for arg in args if arg not in ('--relief','--stock-relief')]
@@ -13,10 +13,11 @@ dest=Path(args[0]).resolve()
 dest.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
-# --benthic adds swept kelp and seagrass to the WEEDS bank only.
-BENTHIC='--benthic' in args
+# Folded kelp and seagrass are the standard WEEDS export.
+# Pass --stock-benthic to recreate the original ribbon geometry.
+BENTHIC='--benthic' in args or '--stock-benthic' not in args
+args=[arg for arg in args if arg not in ('--benthic','--stock-benthic')]
 if BENTHIC:
-    args.remove('--benthic')
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from benthic import garden as benthic_garden
 s.render.engine='CYCLES'
