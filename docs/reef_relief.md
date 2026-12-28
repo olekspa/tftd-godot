@@ -1,16 +1,16 @@
-# Optional relief for limestone and boulders
+# Refined contours for limestone and boulders
 
-The `--relief` switch for `tools/blender/terrain/build_coral.py` varies the horizontal profile of 25 limestone walls and 11 rock tiles. It also shades recesses and adds mineral streaks to the existing vertex colors. The standard generator remains the default.
+The standard `tools/blender/terrain/build_coral.py` export now includes more irregular profiles on 25 limestone walls and 11 rock tiles. It also shades recesses and adds mineral streaks to the existing vertex colors. The height and color variation fades out at tile boundaries. Pass `--stock-relief` to recreate the previous contours. The old `--relief` flag remains supported.
 
 The displacement fades out at the tile edge and foundation. The generator reduces the offset on an entire part if a triangle would fold or lose too much projected area. It leaves the walkable caps in place. There is no runtime modifier, extra texture lookup or triangle subdivision.
 
-## Generate a comparison
+## Generate both styles for comparison
 
-Run from the repository root with Blender 5.3. Both generated sets and their editable Blender libraries stay under `cache`.
+Run the commands from the repository root with Blender 5.3. The first export uses the improved default. The second recreates the previous contours. Both sets and editable Blender libraries stay under `cache`.
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 -P tools/blender/terrain/build_coral.py -- cache/reef-stock cache/reef-stock.blend
-blender -b --factory-startup --python-exit-code 1 -P tools/blender/terrain/build_coral.py -- cache/reef-relief cache/reef-relief.blend --relief
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/terrain/build_coral.py -- cache/reef-relief cache/reef-relief.blend
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/terrain/build_coral.py -- cache/reef-stock cache/reef-stock.blend --stock-relief
 blender -b --factory-startup --python-exit-code 1 -P tools/blender/terrain/render_reef_compare.py -- cache/reef-stock cache/reef-relief cache/reef-review
 ```
 

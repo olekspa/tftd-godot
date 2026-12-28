@@ -1,6 +1,6 @@
 extends SceneTree
-## Compare two exports of build_coral.py, stock and --relief. No battle or game data required.
-## godot --headless --path project --script ../tests/reef_relief.gd -- ../cache/stock ../cache/relief
+## Compare the --stock-relief compatibility output with the refined default. No battle or game data required.
+## godot --headless --path project --script ../tests/reef_relief.gd -- ../cache/refined-default ../cache/legacy-stock
 
 func _initialize() -> void:
 	run.call_deferred()
