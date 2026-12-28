@@ -62,11 +62,14 @@ static func bounds(n: Node3D) -> AABB:
 static func marker(n: Node, name: String) -> Node3D:
 	return n.find_child(name, true, false) as Node3D
 
-## Developers can audition individual replacement hulls without touching the built models.
+## Prefer locally built workshop hulls. A missing workshop keeps the ordinary craft.
+## Set TFTD_CRAFT_PREVIEW_DIR to "stock" for comparisons or an absolute folder to override.
 ## Only the four rule-defined craft filenames are eligible. A partial folder is fine.
 static func preview_hull(file: String) -> Node3D:
 	var dir := OS.get_environment("TFTD_CRAFT_PREVIEW_DIR")
-	if dir.is_empty() or not dir.is_absolute_path():
+	if dir.is_empty():
+		dir = ProjectSettings.globalize_path("res://../cache/fidelity/aaa/models")
+	elif not dir.is_absolute_path():
 		return null
 	for craft in R.CRAFT.values():
 		if file != craft.model:
