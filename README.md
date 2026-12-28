@@ -6,7 +6,7 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 
 [Controls PR](https://github.com/rothmich/tftd-godot/pull/1) · [Mesh inspection PR](https://github.com/rothmich/tftd-godot/pull/2) · [PowerShell PR](https://github.com/rothmich/tftd-godot/pull/3) · [Air Lock PR](https://github.com/rothmich/tftd-godot/pull/4)
 
-[Orbital Geoscape PR](https://github.com/rothmich/tftd-godot/pull/5) · [Battle restart fix](https://github.com/rothmich/tftd-godot/pull/6)
+[Orbital Geoscape PR](https://github.com/rothmich/tftd-godot/pull/5) · [Battle restart fix](https://github.com/rothmich/tftd-godot/pull/6) · [Tactical camera PR](https://github.com/rothmich/tftd-godot/pull/7)
 
 ## Earth from orbit
 
