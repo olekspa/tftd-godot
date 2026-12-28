@@ -3,6 +3,7 @@
 import hashlib
 import json
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "blender"
 import audit_meshes as audit
 
 
-def fixture(indices=(0, 1, 2), *, stride=16, count=3, use_indices=True):
+def fixture(indices=(0, 1, 2), *, stride=16, count=3, use_indices=True, meshes=None):
     raw = b"".join(struct.pack("<fffI", *v, 0) for v in [(0, 0, 0), (1, 0, 0), (0, 1, 0)])
     ids = struct.pack("<" + "H" * len(indices), *indices)
     part = {"attributes": {"POSITION": 0}}
@@ -29,7 +30,7 @@ def fixture(indices=(0, 1, 2), *, stride=16, count=3, use_indices=True):
             {"bufferView": 0, "type": "VEC3", "componentType": 5126, "count": count},
             {"bufferView": 1, "type": "SCALAR", "componentType": 5123, "count": len(indices)},
         ],
-        "meshes": [{"primitives": [part]}],
+        "meshes": [{"primitives": [part]}] if meshes is None else meshes,
     }
     meta = json.dumps(doc).encode()
     meta += b" " * (-len(meta) % 4)
@@ -82,6 +83,35 @@ class ModelAudit(unittest.TestCase):
                     fixture((0, 2, 3)), fixture((0, 1))]:
             with self.subTest(length=len(bad)), self.assertRaises(ValueError):
                 self.scan(bad)
+
+    def test_coincident_meshes_stay_independent(self):
+        mesh = {"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}
+        result = self.scan(fixture(meshes=[mesh, mesh]))
+        self.assertEqual(result["open_edges"], 6)
+        self.assertEqual(result["duplicate"], 0)
+
+    def cli(self, files, *args):
+        with tempfile.TemporaryDirectory() as folder:
+            for name, data in files.items():
+                (Path(folder) / name).write_bytes(data)
+            result = subprocess.run([sys.executable, audit.__file__, folder, *args],
+                                    capture_output=True, text=True, timeout=30)
+            self.assertTrue(result.stdout, result.stderr)
+            return result.returncode, json.loads(result.stdout)
+
+    def test_bad_mesh_does_not_hide_other_results(self):
+        code, report = self.cli({"broken.glb": fixture(meshes=[{"primitives": [None]}]),
+                                 "valid.glb": fixture()})
+        self.assertEqual(code, 1)
+        self.assertEqual(report["errors"], 1)
+        self.assertIn("error", report["files"]["broken.glb"])
+        self.assertEqual(report["files"]["valid.glb"]["totals"]["triangles"], 1)
+
+    def test_strict_exit_status(self):
+        files = {"dup.glb": fixture((0, 1, 2, 0, 1, 2))}
+        self.assertEqual(self.cli(files)[0], 0)
+        self.assertEqual(self.cli(files, "--strict")[0], 1)
+        self.assertEqual(self.cli({"sheet.glb": fixture()}, "--strict")[0], 0)
 
 
 if __name__ == "__main__":
