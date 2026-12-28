@@ -1,5 +1,7 @@
 # TFTD Godot · visual review
 
+**New comparisons** · [Aquanaut](aquanauts/) · [Aquatoid](aquatoid/) · [Weapons](gauss/) · [Volcanic terrain](vents/) · [Triton deck and roof](triton/)
+
 The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) and [battle zoom](zoom/) each have dedicated comparisons. The [Triton seats](stations/) and [reef relief](reef/) also have matched renders. The [workshop](workshop/), [craft previews](hangar/) and [seagrass](kelp/) have their own comparisons below. The other model studies and rendering experiments may include features outside these pull requests.
 
 [Graphics source](https://github.com/olekspa/tftd-godot/tree/graphics) · [Build and test notes](https://github.com/olekspa/tftd-godot/blob/graphics/docs/graphics-review.md) · [NASA imagery and NOAA ETOPO relief credits](https://github.com/olekspa/tftd-godot/blob/graphics/docs/geoscape-orbit.md#source-imagery-and-relief)
@@ -9,6 +11,8 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 [Orbital Geoscape PR](https://github.com/rothmich/tftd-godot/pull/5) · [Battle restart fix](https://github.com/rothmich/tftd-godot/pull/6) · [Tactical camera PR](https://github.com/rothmich/tftd-godot/pull/7) · [Triton seats PR](https://github.com/rothmich/tftd-godot/pull/8) · [Reef relief PR](https://github.com/rothmich/tftd-godot/pull/9)
 
 [Kelp and seagrass PR](https://github.com/rothmich/tftd-godot/pull/10) · [Craft preview PR](https://github.com/rothmich/tftd-godot/pull/11) · [Blender workshop PR](https://github.com/rothmich/tftd-godot/pull/12)
+
+[Aquanaut PR](https://github.com/rothmich/tftd-godot/pull/13) · [Aquatoid PR](https://github.com/rothmich/tftd-godot/pull/14) · [Weapons PR](https://github.com/rothmich/tftd-godot/pull/15) · [Volcanic terrain PR](https://github.com/rothmich/tftd-godot/pull/16) · [Triton deck and roof PR](https://github.com/rothmich/tftd-godot/pull/17)
 
 ## Earth from orbit
 
