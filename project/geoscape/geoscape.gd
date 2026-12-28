@@ -8,6 +8,10 @@ const Prefs := preload("res://geoscape/preferences.gd")
 const GeoState := preload("res://geoscape/geo_state.gd")
 const GeoClock := preload("res://geoscape/geo_clock.gd")
 const GeoMath := preload("res://geoscape/geo_math.gd")
+const Orbit := preload("res://geoscape/orbit.gd")
+const Navigation := preload("res://geoscape/orbit_navigation.gd")
+const OrbitPanel := preload("res://geoscape/orbit_panel.gd")
+const OrbitFeatures := preload("res://geoscape/orbit_features.gd")
 const GLOBE_SHADER := preload("res://geoscape/globe.gdshader")
 const GeoArt := preload("res://geoscape/geo_art.gd")
 const KitScreen := preload("res://geoscape/kit_screen.gd")
@@ -28,12 +32,18 @@ var state # geo_state.gd
 var world: TftdGeoWorld
 var _globe: MeshInstance3D
 var _globe_mat: ShaderMaterial
+var _orbit: Orbit
+var _earth_mode := 0
+var _show_places := true
+var _tilted := false
+var _flat_range := 3.2
+var _orbit_panel: Control
 var _cam: Camera3D
 var _yaw := 0.0
 var _pitch := 0.0
+var _tilt_angle := 0.0 # degrees from an overhead view; zero means the legacy flat camera
 var _dist := 3.2
-var _drag_from := Vector2(-1, -1)
-var _dragged := false
+var _navigation := Navigation.new()
 var _marks := {} # "kind:id" -> Node3D
 var _panel: Control # kit_screen.gd: the panel at the right, as the base screens draw their buttons
 var _dialog: Control # kit_screen.gd over everything while a window is open
@@ -45,6 +55,7 @@ var _music: AudioStreamPlayer # geo_music.gd
 var picking := false # Build New Base: a site for the new base to be clicked on the globe
 var _bar: Control # kit_screen.gd: the bar over the globe while a site is picked, "SELECT SITE FOR NEW BASE"
 var _site := Vector2(NAN, NAN) # the site clicked, its cost being asked
+var _site_ok := false
 var _site_mark: Node3D # where the base would go, under the mouse while picking
 var _hover_at := Vector2(NAN, NAN) # the mouse and the camera when the mark was last placed
 var _hover_cam := Transform3D()
@@ -105,8 +116,9 @@ func _build_world() -> void:
 	world = TftdGeoWorld.new()
 	state.sea_map = world
 	var tex: Texture2D = null
+	var orbit_enabled := OS.get_environment("TFTD_ORBIT") == "1" and Orbit.read_maps()
 	if world.load(TFTD_ROOT):
-		tex = ImageTexture.create_from_image(world.render_map(2048, 0))
+		tex = ImageTexture.create_from_image(world.render_map(4096 if orbit_enabled else 2048, 0))
 	else:
 		push_warning("Geoscape: the game's world map was not found under " + TFTD_ROOT)
 	var sphere := SphereMesh.new()
@@ -115,7 +127,11 @@ func _build_world() -> void:
 	sphere.radial_segments = 192
 	sphere.rings = 96
 	_globe_mat = ShaderMaterial.new()
-	_globe_mat.shader = GLOBE_SHADER
+	if tex and orbit_enabled:
+		_orbit = Orbit.new()
+		sphere = _orbit.build(self, _globe_mat, sphere)
+	else:
+		_globe_mat.shader = GLOBE_SHADER
 	if tex:
 		_globe_mat.set_shader_parameter("world_map", tex)
 	_globe = MeshInstance3D.new()
@@ -125,21 +141,57 @@ func _build_world() -> void:
 	add_child(_globe)
 	_cam = Camera3D.new()
 	_cam.fov = 40.0
+	if _orbit: _cam.near = 0.001
 	add_child(_cam)
 	_cam.make_current()
 
+func _set_earth_mode(index: int) -> void:
+	if not _orbit or index < 0 or index > 2: return
+	_navigation.cancel()
+	_earth_mode = index
+
 func _look_at(lat: float, lon: float) -> void:
+	_navigation.cancel()
 	_pitch = clampf(lat, -80.0, 80.0)
 	_yaw = lon
 	_place_camera()
 
+func _toggle_tilt() -> void:
+	if not _orbit or picking or _dialog.visible or has_node("CampaignDesk"): return
+	_navigation.cancel()
+	_navigation.preset()
+	_tilted = not _tilted
+	if _tilted:
+		_flat_range = _dist
+		_dist = minf(_dist, 1.63)
+		_tilt_angle = 66.0
+	else:
+		_tilt_angle = 0.0
+		_dist = _flat_range
+	_place_camera()
+
 func _place_camera() -> void:
-	_cam.position = GeoMath.to_vector(_pitch, _yaw) * _dist
-	_cam.look_at(Vector3.ZERO, Vector3.UP)
-	# The globe in the middle of what the panel leaves free on the left.
+	var normal := GeoMath.to_vector(_pitch, _yaw)
+	if _orbit: _orbit.focus(normal, _dist)
+	# At close range centre the aimed-at surface, not the back of a full
+	# planet a radius away. Ease into the overview framing while zooming out.
+	var focus_range := _dist - 1. + smoothstep(1.75,3.10,_dist) if _orbit else _dist
+	if _tilted:
+		# The target remains the same latitude and longitude. Pulling the eye
+		# south reveals the actual displaced silhouette at a grazing angle.
+		var north := (Vector3.UP - normal * normal.y).normalized()
+		# Older view tests set only _tilted directly. Keep those views identical
+		# while allowing pointer gestures to choose any grazing angle.
+		var angle := deg_to_rad(clampf(_tilt_angle if _tilt_angle > 0.0 else 66.0, 0.0, 78.0))
+		focus_range = _dist - 1.0
+		_cam.position = normal + (normal*cos(angle) - north*sin(angle))*focus_range
+		_cam.look_at(normal, north)
+	else:
+		_cam.position = normal * _dist
+		_cam.look_at(Vector3.ZERO, Vector3.UP)
 	var vp := get_viewport().get_visible_rect().size
 	var panel_w := 64.0 * vp.y / 200.0
-	_cam.h_offset = panel_w * _dist * tan(deg_to_rad(_cam.fov) / 2.0) / vp.y
+	_cam.h_offset = panel_w * focus_range * tan(deg_to_rad(_cam.fov) / 2.0) / vp.y
 
 ## The point of the globe under a point of the screen, (lat, lon); x is NAN if the globe is not there.
 func pick(screen: Vector2) -> Vector2:
@@ -150,16 +202,45 @@ func pick(screen: Vector2) -> Vector2:
 	var disc := b * b - c
 	if disc < 0.0:
 		return Vector2(NAN, NAN)
-	return GeoMath.to_lat_lon(o + d * (-b - sqrt(disc)))
+	var t := -b - sqrt(disc)
+	# Placement and the rules chart always use the canonical game sphere.
+	# Depth readout follows the displaced floor, particularly in tilted views.
+	if _orbit and not picking and _earth_mode != 2:
+		for j in 4:
+			var geo := GeoMath.to_lat_lon(o+d*t)
+			var radius := Orbit.surface_radius(geo.x,geo.y,_earth_mode,_dist)
+			var hit := disc + radius*radius - 1.
+			if hit < .00001: break
+			t = -b - sqrt(hit)
+	return GeoMath.to_lat_lon(o + d*t)
 
 func _desk(which: String) -> void:
 	if has_node("CampaignDesk"): return
 	preload("res://geoscape/campaign_desk.gd").new().open(self,which)
 
+func _exit_tree() -> void:
+	_navigation.cancel()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_navigation.cancel()
+
+func _input(event: InputEvent) -> void:
+	# Keep both ends of a gesture in the same input phase. Otherwise the GUI
+	# can retain a pressed button when a drag finishes over the sidebar.
+	if event is InputEventMouse and _dialog and _navigation.handle(self,event):
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(event: InputEvent) -> void:
-	if has_node("CampaignDesk"): return
+	if has_node("CampaignDesk") or has_node("Ending"): return
+	if _orbit and not _dialog.visible and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_O:
+		_set_earth_mode((_earth_mode + 1) % 3)
+		get_viewport().set_input_as_handled()
+		return
 	if not picking and not _dialog.visible and event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_T: _toggle_tilt()
+			KEY_L: _show_places = not _show_places
 			KEY_SPACE: state.clock.paused = not state.clock.paused
 			KEY_ESCAPE: _on_panel("options")
 			KEY_B: _desk("operations")
@@ -181,28 +262,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		elif event is InputEventMouseMotion:
 			_hover_site(event.position)
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			_dist = maxf(1.35, _dist * 0.9)
-			_place_camera()
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			_dist = minf(6.0, _dist / 0.9)
-			_place_camera()
-		elif event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				_drag_from = event.position
-				_dragged = false
-			else:
-				if not _dragged:
-					_clicked(event.position)
-				_drag_from = Vector2(-1, -1)
-	elif event is InputEventMouseMotion and _drag_from.x >= 0.0:
-		if event.position.distance_to(_drag_from) > 4.0:
-			_dragged = true
-		var k := 0.25 * (_dist - 1.0) / 2.2
-		_yaw -= event.relative.x * k
-		_pitch = clampf(_pitch + event.relative.y * k, -85.0, 85.0)
-		_place_camera()
 
 func _clicked(screen: Vector2) -> void: # where on Earth: the new base's site, else only told in the log
 	var p := pick(screen)
@@ -212,11 +271,11 @@ func _clicked(screen: Vector2) -> void: # where on Earth: the new base's site, e
 		pick_site(p.x, p.y)
 		return
 	if _dialog.visible: return
-	var best := 22.
+	var best := maxf(16., 20.*get_viewport().get_visible_rect().size.y/1080.)
 	var chosen := ""
 	for k in _marks:
 		var node: Node3D = _marks[k]
-		if not node.visible or node.position.dot(_cam.global_position)<.99: continue
+		if not node.visible: continue
 		var dist := _cam.unproject_position(node.global_position).distance_to(screen)
 		if dist < best:
 			best = dist
@@ -243,16 +302,24 @@ func _clicked(screen: Vector2) -> void: # where on Earth: the new base's site, e
 			_window(["Dispatch a submarine" if choices.size()>1 else "No available submarine"],choices)
 
 func _process(delta: float) -> void:
+	if has_node("CampaignDesk") or has_node("Ending") or _dialog.visible or _leaving:
+		_navigation.cancel()
+	else:
+		_navigation.advance(self,delta)
 	if has_node("CampaignDesk"): return
 	var keys := Vector2(Input.get_axis("ui_left", "ui_right"), Input.get_axis("ui_down", "ui_up"))
-	if keys != Vector2.ZERO:
+	if keys != Vector2.ZERO and not _dialog.visible:
+		_navigation.cancel()
 		_yaw += keys.x * delta * 60.0
 		_pitch = clampf(_pitch + keys.y * delta * 60.0, -85.0, 85.0)
 		_place_camera()
 	var moved := _run_clock(state.clock.ticks(delta))
 	var c: Dictionary = state.clock.now()
 	var sun: Vector2 = GeoMath.subsolar(c.hour * 3600 + c.minute * 60 + c.second, c.day_of_year)
-	_globe_mat.set_shader_parameter("sun_dir", GeoMath.to_vector(sun.x, sun.y))
+	if _orbit:
+		_orbit.update(state.clock.seconds, GeoMath.to_vector(sun.x, sun.y), _earth_mode, _cam)
+	else:
+		_globe_mat.set_shader_parameter("sun_dir", GeoMath.to_vector(sun.x, sun.y))
 	_update_marks()
 	if picking and not _dialog.visible: # the mark under the mouse, wherever the globe has turned or the mouse gone
 		var at := get_viewport().get_mouse_position()
@@ -331,32 +398,39 @@ func _mark(kind: String, id: int, text: String, lat: float, lon: float, seen: Di
 	var node: Node3D = _marks.get(key)
 	if node == null:
 		node = Node3D.new()
-		var dot := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3.ONE * 0.022
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.albedo_color = MARK_COLOURS[kind]
-		box.material = mat
-		dot.mesh = box
-		node.add_child(dot)
-		var label := Label3D.new()
-		label.text = text
-		label.font_size = 28
-		label.pixel_size = 0.0009
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.position = Vector3(0.0, 0.035, 0.0)
-		label.modulate = MARK_COLOURS[kind]
-		label.outline_size = 6
-		label.no_depth_test = true
-		node.add_child(label)
 		add_child(node)
 		_marks[key] = node
+		if not _orbit: _make_classic_mark(node, kind, text)
+	var v := GeoMath.to_vector(lat, lon)
+	node.position = v * (Orbit.surface_radius(lat,lon,_earth_mode,_dist) if _orbit else 1.004)
+	node.visible = v.dot(_cam.get_camera_transform().origin) > 1.0
+	if _orbit:
+		node.set_meta("caption",text)
+		return
 	for child in node.get_children():
 		if child is Label3D: child.visible=bool(Prefs.value("labels",true))
-	var v := GeoMath.to_vector(lat, lon)
-	node.position = v * 1.004
-	node.basis = Basis.looking_at(v, Vector3.UP if absf(v.y) < 0.99 else Vector3.FORWARD) # upright on the globe
+	node.basis = Basis.looking_at(v, Vector3.UP if absf(v.y) < 0.99 else Vector3.FORWARD)
+
+func _make_classic_mark(node: Node3D, kind: String, text: String) -> void:
+	var dot := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3.ONE * 0.022
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = MARK_COLOURS[kind]
+	box.material = mat
+	dot.mesh = box
+	node.add_child(dot)
+	var label := Label3D.new()
+	label.text = text
+	label.font_size = 28
+	label.pixel_size = 0.0009
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.position = Vector3(0.0, 0.035, 0.0)
+	label.modulate = MARK_COLOURS[kind]
+	label.outline_size = 6
+	label.no_depth_test = true
+	node.add_child(label)
 
 # ---- craft and battles ----
 
@@ -558,6 +632,8 @@ const BAR := Rect2i(0, 0, 256, 28) # the game's bar over the globe, "SELECT SITE
 ## message shown), else the cost and the area are shown to be confirmed. Cancel, Esc or the right button go back to
 ## the base screens.
 func _begin_new_base() -> void:
+	_navigation.cancel()
+	if _tilted: _toggle_tilt()
 	picking = true
 	state.clock.paused = true
 	_bar.visible = true
@@ -621,13 +697,21 @@ func _end_new_base() -> void:
 ## Where the base would go, under the mouse while picking: a mark on the globe, green at sea, red where refused.
 func _hover_site(screen: Vector2) -> void:
 	var p := pick(screen)
-	if is_nan(p.x):
+	if is_nan(p.x) or not _navigation.on_map(self,screen):
 		if _site_mark:
 			_site_mark.visible = false
 		return
 	_mark_site(p.x, p.y, site_refused(p.x, p.y) == "")
 
 func _mark_site(lat: float, lon: float, ok: bool) -> void:
+	if _orbit:
+		if _site_mark == null:
+			_site_mark = Node3D.new()
+			add_child(_site_mark)
+		_site_mark.position = GeoMath.to_vector(lat,lon)
+		_site_mark.visible = true
+		_site_ok = ok
+		return
 	if _site_mark == null:
 		_site_mark = MeshInstance3D.new()
 		var ring := TorusMesh.new()
@@ -647,6 +731,7 @@ func _mark_site(lat: float, lon: float, ok: bool) -> void:
 	(_site_mark.mesh.material as StandardMaterial3D).albedo_color = MARK_COLOURS.base if ok else MARK_COLOURS.uso
 
 func _on_resized() -> void:
+	_navigation.cancel()
 	_place_camera()
 	_place_bar()
 
@@ -685,6 +770,9 @@ func _build_hud() -> void:
 	deep.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	deep.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	back.add_child(deep)
+	if _orbit:
+		deep.hide()
+		_orbit.background(back)
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_panel = KitScreen.new(Rect2i(256, 0, 64, 200))
@@ -704,10 +792,19 @@ func _build_hud() -> void:
 	_panel.add_button("zoom_out", Rect2i(300, 182, 13, 17))
 	_panel.pressed.connect(_on_panel)
 	layer.add_child(_panel)
+	if _orbit:
+		_panel.hide()
+		var features := OrbitFeatures.new()
+		features.setup(self)
+		layer.add_child(features)
+		_orbit_panel = OrbitPanel.new()
+		_orbit_panel.setup(self)
+		layer.add_child(_orbit_panel)
 	_panel.set_lit("speed%d" % state.clock.speed, true)
 	# The bar over the globe while a site for a new base is picked: the game's top left 256 x 28, at the panel's scale
 	# and at the top left of what the panel leaves free (_place_bar), whatever the window's shape.
-	_bar = KitScreen.new(BAR, Kit.PAL_GEOSCAPE, 4)
+	var bar_type = preload("res://geoscape/orbit_site.gd") if _orbit else KitScreen
+	_bar = bar_type.new(BAR, Kit.PAL_GEOSCAPE, 4)
 	_bar.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_bar.paint = func(cv) -> void:
 		Kit.window(cv, BAR.position.x, BAR.position.y, BAR.size.x, BAR.size.y, _bar.colour, "BACK13.SCR")
@@ -770,12 +867,14 @@ func _confirm_exit() -> void:
 	_window(["Leave this campaign?","Unsaved progress will be lost."],[["Main Menu",_to_menu],["Cancel",func(): pass]])
 
 func _turn(yaw: float, pitch: float) -> void:
+	_navigation.cancel()
 	_yaw += yaw
 	_pitch = clampf(_pitch + pitch, -85.0, 85.0)
 	_place_camera()
 
 func _zoom(k: float) -> void:
-	_dist = clampf(_dist * k, 1.35, 6.0)
+	_navigation.cancel()
+	_dist = clampf(1.+(_dist-1.)*k, Navigation.MIN_RANGE, 2.75 if _tilted else Navigation.MAX_RANGE)
 	_place_camera()
 
 # ---- windows ----
@@ -893,6 +992,7 @@ func _next_news() -> void:
 			state.clock.paused = true
 			process_mode = Node.PROCESS_MODE_DISABLED
 			raid.process_mode = Node.PROCESS_MODE_ALWAYS
+			_navigation.cancel()
 			raid.name = "BaseRaid"
 			add_child(raid)
 			raid.finished.connect(func():
