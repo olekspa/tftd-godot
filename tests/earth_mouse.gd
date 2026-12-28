@@ -19,6 +19,14 @@ func expect(ok: bool, label: String) -> void:
 func step(count := 2) -> void:
 	for i in count: await process_frame
 
+# Easing depends on elapsed time. A fixed frame count can under-run on a
+# fast headless machine, leaving the globe just short of its target.
+func settle_zoom() -> void:
+	var deadline := Time.get_ticks_msec() + 2000
+	while globe._navigation._target > 0. and Time.get_ticks_msec() < deadline:
+		await process_frame
+	await step()
+
 func button(p: Vector2, index: int, down := true, amount := 1., shifted := false) -> void:
 	var e := InputEventMouseButton.new()
 	e.position = p
@@ -74,12 +82,12 @@ func gesture(size: Vector2i, latitude: float, longitude: float, tilt: bool) -> v
 	var original: float = globe._dist
 	var here := unit_at(p2)
 	button(p2,MOUSE_BUTTON_WHEEL_UP)
-	await step(28)
+	await settle_zoom()
 	var zoom_error := drift(here,p2)
 	print("MOUSE ",size," pitch=",latitude," tilt=",tilt," drag_deg=",error," zoom_deg=",zoom_error," range=",globe._dist)
 	expect(globe._dist < original and zoom_error < .10, "wheel zoom under pointer")
 	button(p2,MOUSE_BUTTON_WHEEL_DOWN)
-	await step(28)
+	await settle_zoom()
 	expect(absf(globe._dist-original)<.002 and drift(here,p2)<.12, "inverse wheel steps")
 	var edge := Vector2(size.x-12.,size.y*.45)
 	button(edge,MOUSE_BUTTON_WHEEL_UP)
@@ -101,14 +109,14 @@ func boundaries() -> void:
 	var p := Vector2(786.,540.)
 	var location := unit_at(p)
 	button(p,MOUSE_BUTTON_WHEEL_UP,true,.5)
-	await step(28)
+	await settle_zoom()
 	expect(absf(globe._dist-(1.+.25*sqrt(.82)))<.0002,"high-resolution wheel")
 	expect(drift(location,p)<.10,"keep displaced seabed under cursor")
 	for i in 30: button(p,MOUSE_BUTTON_WHEEL_UP)
-	await step(36)
+	await settle_zoom()
 	expect(is_equal_approx(globe._dist,1.07),"closest zoom")
 	for i in 30: button(p,MOUSE_BUTTON_WHEEL_DOWN)
-	await step(36)
+	await settle_zoom()
 	expect(is_equal_approx(globe._dist,7.25),"farthest zoom")
 	var sky := Vector2(100.,150.)
 	var yaw: float = globe._yaw

@@ -1,10 +1,10 @@
 # Orbital Geoscape
 
-This opt-in preview targets the standard Godot 4.6.3 build. The game uses its original map if the switch is off or the required layers are missing. No game files or Earth textures are included here. See [Build and check](#build-and-check) below.
+Godot 4.6.3 loads the orbital renderer automatically when the local Earth pack is present. The original map takes over if the required layers are missing or you set `TFTD_ORBIT=0`. No game files or Earth textures are included here. See [Build and check](#build-and-check) below.
 
 ## Using the globe
 
-Set `TFTD_ORBIT=1`, launch the game and enter a campaign. The regular Geoscape scene owns the camera, command strip and clock. Hold the **left or middle mouse button** and drag to turn Earth. The surface follows your pointer. Roll the **wheel up** to move closer to the place under the pointer or **down** to pull back. Rapid wheel steps accumulate, and partial steps work with a high-resolution wheel. Drag **up with the right mouse button** to tilt toward the horizon. Drag down to return overhead. **Shift + left drag** works too. Vertical movement pivots around the location where you started. Scroll during a tilt to zoom around the same pivot. Press **Space** to pause. The three views share the same coordinates.
+After building the pack, launch the game and enter a campaign. The regular Geoscape scene owns the camera, command strip and clock. Hold the **left or middle mouse button** and drag to turn Earth. The surface follows your pointer. Roll the **wheel up** to move closer to the place under the pointer or **down** to pull back. Rapid wheel steps accumulate, and partial steps work with a high-resolution wheel. Drag **up with the right mouse button** to tilt toward the horizon. Drag down to return overhead. **Shift + left drag** works too. Vertical movement pivots around the location where you started. Scroll during a tilt to zoom around the same pivot. Press **Space** to pause. The three views share the same coordinates.
 
 | Control | Result |
 | --- | --- |
@@ -19,7 +19,7 @@ Set `TFTD_ORBIT=1`, launch the game and enter a campaign. The regular Geoscape s
 
 Click without dragging to select a contact or propose a base site. Small pointer tremors are ignored. Releasing over the command strip ends the drag. Changing focus cancels it. The wheel leaves the map alone over the command strip and dialogs. A drag starting against empty space turns the globe by a distance scaled to the viewport. Rotation stops at 85° north or south. At the horizon and poles, the camera can run out of room to hold the exact point under the pointer.
 
-The game still uses the player's WORLD.DAT for placement, movement and encounters. Its polygon coastlines can disagree with satellite geography. Switch to Chart to see those edges. Default installations and installations without the orbital pack retain the legacy globe. New art does not change save schemas.
+The game still uses the player's WORLD.DAT for placement, movement and encounters. Its polygon coastlines can disagree with satellite geography. Switch to Chart to see those edges. Installations without the orbital pack retain the legacy globe. New art does not change save schemas.
 
 ## Source imagery and relief
 
@@ -77,11 +77,11 @@ The 16K, regional and worldwide steps are optional for the ordinary pack. Allow 
 From the checkout root in PowerShell, point the game at the prepared local maps. The stock Godot executable must be on your PATH.
 
 ```powershell
-$env:TFTD_ORBIT = '1'
+Remove-Item Env:TFTD_ORBIT -ErrorAction SilentlyContinue
 godot --path project
 ```
 
-For the 8K overview without regional or worldwide streaming, also set `$env:TFTD_EARTH_8K = '1'` before launching. To return to the ordinary globe, set `$env:TFTD_ORBIT = '0'`. None of these switches change a saved campaign. The original map keeps its own camera, marker selection, zoom limits and controls. The orbital camera is created only when the optional renderer loads.
+For the 8K overview without regional or worldwide streaming, also set `$env:TFTD_EARTH_8K = '1'` before launching. To return to the ordinary globe, set `$env:TFTD_ORBIT = '0'`. None of these switches change a saved campaign. The original map keeps its own camera, marker selection, zoom limits and controls. The orbital camera is created only when the orbital renderer loads.
 
 ## Regression checks
 
@@ -90,7 +90,7 @@ After installing the Python dependencies, run `python tests/earth_pages.py` to t
 With the full pack built and low-memory mode off, run each command from the checkout root. The planet test uses the 15 arc-second page data. Tests use synthetic input. They check camera state and map data, and a rendered check is still needed for shader appearance.
 
 ```powershell
-$env:TFTD_ORBIT = '1'
+Remove-Item Env:TFTD_ORBIT -ErrorAction SilentlyContinue
 $env:TFTD_EARTH_8K = '0'
 godot --headless --path project --script ../tests/earth.gd
 godot --headless --path project --fixed-fps 60 --script ../tests/earth_mouse.gd
