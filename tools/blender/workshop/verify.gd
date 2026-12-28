@@ -89,8 +89,8 @@ func _initialize() -> void:
 		quit(1)
 		return
 	var keys: Array = manifest.keys() if args.size() == 1 and args[0] == "all" else Array(args)
-	if args.size() == 1 and args[0] == "all" and keys.size() != 41:
-		printerr("Expected all 41 models. For a partial bake, name the keys to check.")
+	if args.size() == 1 and args[0] == "all" and keys.size() != 55:
+		printerr("Expected all 55 models. For a partial bake, name the keys to check.")
 		quit(1)
 		return
 	var passed := 0
