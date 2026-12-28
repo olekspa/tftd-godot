@@ -32,8 +32,6 @@ Damage from an interception carries over to the crash site. On the ground, floor
 
 The map blocks are drawn with the project's own Blender terrain library. Some tiles still use fallback artwork.
 
-For an optional variation on the limestone walls and boulders, see [generating and comparing reef relief](docs/reef_relief.md).
-
 | Island building | Underwater ruins |
 | --- | --- |
 | ![Island building with rebuilt palms, railings and walls](docs/images/island-blender.png) | ![Rebuilt underwater ruins](docs/images/atlantis-blender.png) |

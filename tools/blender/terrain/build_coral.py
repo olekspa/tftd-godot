@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 from mathutils import noise
 # blender -b --factory-startup -P build_coral.py -- <models_dir> [library.blend] [--relief]
+# See docs/reef_relief.md for the opt-in variant and matching comparison renders.
 args=sys.argv[sys.argv.index('--')+1:]
 REEF_RELIEF='--relief' in args
 args=[arg for arg in args if arg!='--relief']
