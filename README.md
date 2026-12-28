@@ -6,7 +6,7 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 
 [Controls PR](https://github.com/rothmich/tftd-godot/pull/1) · [Mesh inspection PR](https://github.com/rothmich/tftd-godot/pull/2) · [PowerShell PR](https://github.com/rothmich/tftd-godot/pull/3) · [Air Lock PR](https://github.com/rothmich/tftd-godot/pull/4)
 
-[Orbital Geoscape PR](https://github.com/rothmich/tftd-godot/pull/5) · [Battle restart fix](https://github.com/rothmich/tftd-godot/pull/6) · [Tactical camera PR](https://github.com/rothmich/tftd-godot/pull/7)
+[Orbital Geoscape PR](https://github.com/rothmich/tftd-godot/pull/5) · [Battle restart fix](https://github.com/rothmich/tftd-godot/pull/6) · [Tactical camera PR](https://github.com/rothmich/tftd-godot/pull/7) · [Triton seats PR](https://github.com/rothmich/tftd-godot/pull/8)
 
 ## Earth from orbit
 
@@ -36,12 +36,17 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 | --- | --- |
 | ![Tile 38 · Triton · stock](stations/cabin-before.jpg) | ![Tile 38 · Triton · detailed seat](stations/cabin-after.jpg) |
 
+| Limestone · stock | Limestone · optional relief |
+| --- | --- |
+| ![CORAL_10 · Limestone · stock](reef/coral-before.jpg) | ![CORAL_10 · Limestone · optional relief](reef/coral-after.jpg) |
+
 ## Browse the captures
 
 Open a section below, then select any still for the original pixel dimensions. The JPEGs use lossy compression. The video files contain no audio.
 
 | Section | Views |
 | --- | ---: |
+| [Limestone and boulders](reef/) | 2 |
 | [Triton crew stations](stations/) | 2 |
 | [Tactical inspection zoom](zoom/) | 1 |
 | [Cursor-anchored zoom](pointer/) | 2 |
