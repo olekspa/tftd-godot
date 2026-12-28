@@ -1,9 +1,9 @@
 """Builds the terrain parts modelled in models/SET/NN_name.py (see kit.py): their models for the game, and a picture
 of each as the game draws its part (to set beside the game's own).
 
-blender -b --factory-startup --python tools/blender/terrain/render_terrain.py -- <out dir> [pixels per picture pixel] [SET or SET_NN ...] [--stock-seats] [stamp=TEXT]
+blender -b --factory-startup --python tools/blender/terrain/render_terrain.py -- <out dir> [pixels per picture pixel] [SET or SET_NN ...] [--stock-seats] [--stock-hull] [stamp=TEXT]
 
-Writes detailed Triton seats by default; --stock-seats keeps the legacy seats. Writes <out>/models/SET_NN.glb and <out>/renders/SET_NN.png; when all are done, <out>/models/stamp.txt holds TEXT.
+Builds detailed Triton seats and hull fittings. Each stock switch preserves the earlier tiles for that feature. Writes <out>/models/SET_NN.glb and <out>/renders/SET_NN.png; when all are done, <out>/models/stamp.txt holds TEXT.
 """
 import bpy, importlib.util, os, sys, shutil, tempfile
 
@@ -16,7 +16,8 @@ OUT = ARGS[0] if ARGS else os.path.join(HERE, "out")
 SCALE = int(ARGS[1]) if len(ARGS) > 1 and ARGS[1].isdigit() else 8
 STAMP = next((a[6:] for a in ARGS if a.startswith("stamp=")), "")
 STOCK_SEATS = "--stock-seats" in ARGS
-ONLY = [a for a in ARGS[2:] if not a.startswith("stamp=") and a != "--stock-seats"]
+STOCK_HULL = "--stock-hull" in ARGS
+ONLY = [a for a in ARGS[2:] if not a.startswith("stamp=") and a not in ("--stock-hull", "--stock-seats")]
 
 
 def parts():
@@ -58,6 +59,15 @@ def main():
             triton_stations.main(temporary)
             for name in sorted(seat_tiles):
                 shutil.copy2(os.path.join(temporary, "models", name + ".glb"),
+                             os.path.join(OUT, "models", name + ".glb"))
+                print("installed detailed", name)
+    hull_tiles = {"TRITON_02", "TRITON_15"} & selected
+    if hull_tiles and not STOCK_HULL:
+        import triton_detail
+        with tempfile.TemporaryDirectory(prefix="triton-hull-") as temporary:
+            triton_detail.run([os.path.join(OUT, "models"), temporary], tuple(sorted(hull_tiles)))
+            for name in sorted(hull_tiles):
+                shutil.copy2(os.path.join(temporary, name + ".glb"),
                              os.path.join(OUT, "models", name + ".glb"))
                 print("installed detailed", name)
     if STAMP:

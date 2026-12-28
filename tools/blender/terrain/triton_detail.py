@@ -102,13 +102,12 @@ def roof():
     box("inspection label", (cx, cy - 0.31, surface + 0.0146), (0.12, 0.045, 0.002), STEEL, 0.004)
 
 
-def run(args):
+def run(args, keys=("TRITON_02", "TRITON_15")):
     if len(args) != 2:
         raise SystemExit("Pass source directory, output directory")
     source, output = Path(args[0]).resolve(), Path(args[1]).resolve()
     if source == output:
         raise SystemExit("Source and output directories must differ; refusing to overwrite input tiles")
-    keys = ("TRITON_02", "TRITON_15")
     output.mkdir(parents=True, exist_ok=True)
     for key in keys:
         path = source / (key + ".glb")

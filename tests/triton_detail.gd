@@ -9,7 +9,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() != 2:
-		_fail("usage: --script tests/triton_detail.gd -- STOCK_DIR DETAIL_DIR")
+		_fail("usage: --script tests/triton_detail.gd -- EXPLICIT_STOCK_DIR DEFAULT_DETAIL_DIR")
 		quit(1)
 		return
 	for key in ["TRITON_02", "TRITON_15"]:
