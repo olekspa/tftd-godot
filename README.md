@@ -90,5 +90,9 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Harbour equipment and furniture](quay/) | 22 |
 | [Alien interiors](interior/) | 30 |
 | [Ruins, wreckage and island scenery](sunken/) | 16 |
+| [Aquanaut suits and equipment](aquanauts/) | 8 |
+| [Aquatoid skin and crest](aquatoid/) | 4 |
+| [Gauss weapons and Hydro-Jet Cannon](gauss/) | 8 |
+| [Volcanic terrain](vents/) | 2 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
