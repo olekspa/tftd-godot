@@ -12,20 +12,26 @@ sys.path.insert(0, HERE)
 import kit
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-DETAIL = "--ordnance-detail" in ARGS
-if DETAIL:
-    ARGS.remove("--ordnance-detail")
+SUPPORTED_DETAILS = {0, 5, 6, 7}
+force_detail = "--ordnance-detail" in ARGS
+stock_ordnance = "--stock-ordnance" in ARGS
+if force_detail and stock_ordnance:
+    raise SystemExit("Choose one of --ordnance-detail or --stock-ordnance")
+for flag in ("--ordnance-detail", "--stock-ordnance"):
+    if flag in ARGS:
+        ARGS.remove(flag)
+DETAIL = not stock_ordnance
+
 OUT = ARGS[0] if ARGS else os.path.join(HERE, "out")
 SCALE = int(ARGS[1]) if len(ARGS) > 1 else 8
 STAMP = next((a[6:] for a in ARGS if a.startswith("stamp=")), "")
 ONLY = {int(a) for a in ARGS[2:] if a.isdigit()}
-if DETAIL:
-    supported = {0, 5, 6, 7}
-    if ONLY and not ONLY <= supported:
-        unsupported = ", ".join(f"{item:02d}" for item in sorted(ONLY - supported))
+if force_detail:
+    if ONLY and not ONLY <= SUPPORTED_DETAILS:
+        unsupported = ", ".join(f"{item:02d}" for item in sorted(ONLY - SUPPORTED_DETAILS))
         raise SystemExit(f"--ordnance-detail has no recipe for item(s): {unsupported}")
     if not ONLY:
-        ONLY = supported
+        ONLY = SUPPORTED_DETAILS
 
 
 def models():
@@ -55,9 +61,7 @@ def main():
         kit.new_scene(SCALE)
         k = kit.Kit()
         mod.build(k)
-        if DETAIL:
-            if n not in (0, 5, 6, 7):
-                raise ValueError(f"no detail recipe for item {n:02d}")
+        if DETAIL and n in SUPPORTED_DETAILS:
             from detail_weapons import add_details
             add_details(k, n)
         kit.render(os.path.join(OUT, "icons", f"item_{n:02d}.png"))

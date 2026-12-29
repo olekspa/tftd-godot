@@ -1,7 +1,7 @@
 # Blender model workshop
 
-Build and inspect one model, an entire family, or all 55 workshop models. The
-default `all` selector includes the 14 additional alien fleet terrain tiles.
+Build and inspect one model, an entire family, or all 127 workshop models. The
+default `all` selector includes all 86 alien fleet terrain tiles.
 Everything generated here goes under `cache/fidelity/aaa`. No game installation,
 texture download, renderer fork or Blender add-on is needed.
 The normal build does not run these tools.
@@ -9,6 +9,10 @@ The normal build does not run these tools.
 | Selector | Models | Source |
 | --- | ---: | --- |
 | `alien_fleet` | 14 | [Wrecked reactors, open hatches and exposed power pylons on UINT2, UINT3 and UFOBITS](alien_fleet.py) |
+| `alien_fleet_w2` | 19 | [UEXT2 and UEXT3 hulls, bulkheads and lift hatch](alien_fleet_w2.py) |
+| `alien_fleet_w3` | 15 | [UEXT3 outer hull sections](alien_fleet_w3.py) |
+| `alien_fleet_w4` | 19 | [UINT1 interior tiles 00–18](alien_fleet_w4.py) |
+| `alien_fleet_w5` | 19 | [Remaining UINT1 fixtures and interior tiles](alien_fleet_w5.py) |
 | `fleet` | 6 | [Barracuda, Manta, Hammerhead, Leviathan, Escort and Survey Ship](fleet.py) |
 | `worker` | 1 | [Base technician with separate arm, head and body pivots](worker.py) |
 | `harbour` | 11 | [Crane, dock equipment, pipes and furniture](harbour.py) |
@@ -43,8 +47,8 @@ review renders, and are not part of the workshop source.
 
 Replace `Craft_MANTA` in both build commands with a family, a list of exact
 keys or `all`. Pass exact keys to the Godot check, or use `all` to require
-the complete set of 55. Avoid concurrent bakes into one directory because
-the manifest is shared. Allow several GB of free space for a complete build with the fourteen additional tactical terrain tiles.
+the complete set of 127. Avoid concurrent bakes into one directory because
+the manifest is shared. Allow several GB of free space for a complete build with all five waves of tactical terrain tiles.
 The first 41 final GLBs alone occupied about 652 MiB on the test machine.
 
 - **Stage** saves editable scenes to `blend/` and triangulated arrays to
@@ -67,6 +71,15 @@ The first 41 final GLBs alone occupied about 652 MiB on the test machine.
 Run `& $py "$tool/test_raster.py"` to exercise a shared diagonal across
 two raster bands, reversed winding and deliberate double coverage.
 
+## Coverage
+
+The 55 initial workshop bakes were checked together in Godot. All 72
+additional alien craft recipes produced Blender scenes and triangle arrays.
+The staged geometry passed checks for finite vertices, normals and in-range
+indices. The full material bake and Godot import were sampled separately on
+UEXT2_00, UEXT3_10, UINT1_00 and UINT1_19. A complete rebuild of all 127
+texture sets is still needed for full material coverage.
+
 ## Compare two versions
 
 Generate the upstream hull into a separate directory, then render both
@@ -84,7 +97,7 @@ materials can look different under the game's terrain shader.
 
 ## Sources
 
-These recipes were developed with AI assistance. The 14 alien fleet
+These recipes were developed with AI assistance. The 86 alien fleet
 tiles were adapted from the Google Antigravity modeling pass. Their geometry
 and material generators are self-contained in this workshop.
 
