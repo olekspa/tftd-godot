@@ -10,6 +10,27 @@ func _check(cond: bool, msg: String) -> void:
 		print("FAIL: ", msg)
 		_fails += 1
 
+# The turn signal precedes panic movement. Let pending actions finish before
+# tearing down the battle and give the audio driver time to release its voices.
+func _finish(main: Node) -> void:
+	var frames := 0
+	while main._panic_busy and frames < 900:
+		await process_frame
+		frames += 1
+	_check(not main._panic_busy, "panic resolution completed")
+	# Cancel an alien action interrupted by the last casualty. Its longest
+	# scripted reaction waits 2.65 seconds before checking the battle token.
+	main._ai.reset_memory()
+	await create_timer(3.0).timeout
+	for kind in ["AudioStreamPlayer3D", "AudioStreamPlayer"]:
+		for player in main.find_children("*", kind, true, false):
+			player.stop()
+	main.queue_free()
+	await process_frame
+	var deadline := Time.get_ticks_msec() + 120
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+
 func _idle(map: TftdMapNode) -> void:
 	var t := 0
 	while (map.any_unit_moving() or map.any_unit_dying()) and t < 1500:
@@ -163,6 +184,7 @@ func _initialize() -> void:
 	print("distinct soldier starts: ", squad_starts.size())
 
 	if OS.get_cmdline_user_args().has('--reachability-only'):
+		await _finish(main)
 		print('reachability deployments: 12 seeds, FAILS=', _fails)
 		quit(_fails)
 		return
@@ -181,7 +203,7 @@ func _initialize() -> void:
 		if main._battle_over: break
 		main._on_end_turn_pressed()
 		var t := 0
-		while map.get_active_faction() != 0 and t < 4000 and not main._battle_over:
+		while (map.get_active_faction() != 0 or main._panic_busy) and t < 4000 and not main._battle_over:
 			await process_frame
 			t += 1
 		_check(t < 4000, "the alien turn ends")
@@ -191,5 +213,6 @@ func _initialize() -> void:
 			_check(not places.has(u.get_grid_pos()) and map.is_standable(u.get_grid_pos()), "after round %d: %s at %s" % [round, u.name, u.get_grid_pos()])
 			places[u.get_grid_pos()] = true
 	print("battle: round ", map.get_turn_number())
+	await _finish(main)
 	print("FAILS=", _fails)
 	quit(_fails)
