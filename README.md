@@ -134,5 +134,6 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Restart during alien actions](restarts/) | 1 |
 | [Shared underwater lighting](caustics/) | 3 |
 | [Triton door and partitions](bulkheads/) | 6 |
+| [Scenery on the tactical map](scenery/) | 5 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
