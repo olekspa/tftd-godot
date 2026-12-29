@@ -51,9 +51,9 @@ def _build_uint1_wall_end(key: str, east_fin: bool):
     m0, m1, a1 = (-0.19, -0.01, 0.95) if east_fin else (-0.06, 0.12, 0.95)
     prism_esu(b, "End_Bulkhead", "alien_hull", [D(0.02, m0), D(a1, m0), D(a1, m1), D(0.02, m1)], 0.00, 0.94, bevel_xy=0.012)
     prism_esu(b, "End_Cap", "alien_light", [D(0.00, m0 - 0.01), D(a1, m0 - 0.01), D(a1, m1 + 0.01), D(0.00, m1 + 0.01)], 0.94, 1.00, bevel_xy=0.012)
-    # Armored dark-blue end post with pale trim & glowing amber warning beacons
-    prism_esu(b, "End_Post", "alien_survey_dark", [D(a1, m0 + 0.08), D(a1 + 0.035, m0 + 0.08), D(a1 + 0.035, m1), D(a1, m1)], 0.00, 0.94, bevel_xy=0.008)
-    prism_esu(b, "Post_Trim", "alien_deep", [D(a1, m0), D(a1 + 0.024, m0), D(a1 + 0.024, m0 + 0.08), D(a1, m0 + 0.08)], 0.00, 0.94, bevel_xy=0.006)
+    # Armored dark-blue end post with pale trim & glowing amber warning beacons (distinct Z/diag bounds to prevent touching junctions)
+    prism_esu(b, "End_Post", "alien_survey_dark", [D(a1 + 0.004, m0 + 0.082), D(a1 + 0.036, m0 + 0.082), D(a1 + 0.036, m1 - 0.002), D(a1 + 0.004, m1 - 0.002)], 0.002, 0.938, bevel_xy=0.008)
+    prism_esu(b, "Post_Trim", "alien_deep", [D(a1 + 0.005, m0 + 0.002), D(a1 + 0.025, m0 + 0.002), D(a1 + 0.025, m0 + 0.078), D(a1 + 0.005, m0 + 0.078)], 0.004, 0.936, bevel_xy=0.006)
     ml0, ml1 = (-0.085, -0.035) if east_fin else (0.035, 0.085)
     for idx, u in enumerate((0.35, 0.60)):
         prism_esu(b, f"Post_Lamp_{idx}", "glow_amber", [D(a1 + 0.030, ml0), D(a1 + 0.046, ml0), D(a1 + 0.046, ml1), D(a1 + 0.030, ml1)], u, u + 0.046, bevel_xy=0.004, bevel_z=0.004)
@@ -267,15 +267,16 @@ def _build_uint1_stair(key: str, rising: str, first_step: int, custom_rise: floa
         a0, a1 = i * STAIR_DEPTH, (i + 1) * STAIR_DEPTH
         t = u_base_off + (first_step + i + 1) * rise
         # Solid structural step carriage + luminous frost-cyan beveled tread slab + crisp illuminated nosing bar
-        _stair_box(b, rising, f"Step_Body_{i}", "alien_escort", a0, 0.000, a1, 0.980, 0.000, t - 0.016, bevel=0.008)
-        _stair_box(b, rising, f"Step_Tread_{i}", "alien_survey_light", a0 + 0.004, 0.000, a1, 0.980, t - 0.020, t, bevel=0.010)
-        _stair_box(b, rising, f"Step_Nosing_{i}", "alien_light", a0, 0.000, a0 + 0.028, 0.980, t - 0.022, t + 0.005, bevel=0.007)
+        # Offset adjacent panels so their faces do not overlap.
+        _stair_box(b, rising, f"Step_Body_{i}", "alien_escort", a0 + 0.002, 0.000, a1 - 0.002, 0.978, 0.000, t - 0.016, bevel=0.008)
+        _stair_box(b, rising, f"Step_Tread_{i}", "alien_survey_light", a0 + 0.005, 0.000, a1 - 0.002, 0.978, t - 0.020, t, bevel=0.010)
+        _stair_box(b, rising, f"Step_Nosing_{i}", "alien_light", a0 + 0.001, 0.001, a0 + 0.028, 0.977, t - 0.022, t + 0.005, bevel=0.007)
         # Non-slip grip strips recessed across each tread
         for gi, bp in enumerate((0.14, 0.44, 0.74)):
             _stair_box(b, rising, f"Tread_Grip_{i}_{gi}", "alien_deep", a0 + 0.085, bp, a0 + 0.135, bp + 0.14, t - 0.002, t + 0.006, bevel=0.003)
 
         # Open flank: dark-blue armored side cheek + twin vertical cyan strake ribs + glowing indicator slot!
-        _stair_box(b, rising, f"Side_Cheek_{i}", "alien_survey_dark", a0, 0.978, a1, 0.994, 0.000, t, bevel=0.005)
+        _stair_box(b, rising, f"Side_Cheek_{i}", "alien_survey_dark", a0 + 0.002, 0.979, a1 - 0.002, 0.994, 0.000, t, bevel=0.005)
         for ri, r_off in enumerate((0.012, 0.112)):
             _stair_box(b, rising, f"Side_Rib_{i}_{ri}", "alien_escort_pale", a0 + r_off, 0.984, a0 + r_off + 0.058, 1.004, 0.000, t + 0.006, bevel=0.006)
         # Glowing step guide light on open flank
@@ -451,7 +452,7 @@ def build_uint1_38():
         [(0.62, 0.00), (0.62, 0.12), (0.48, 0.20), (0.32, 0.24), (0.06, 0.24)],
         center=(cx, cy, 0.0), segs=8, rot=(4.0, -3.5, 0.0), sharp=26.0,
     )
-    b.rattle("alien_rib_collar", "alien_copper", (cx, cy, 0.24), (0.88, 0.88, 0.14), rot=(4.0, -3.5, 0.0))
+    b.rattle("alien_coil_ring", "alien_copper", (cx, cy, 0.24), (0.88, 0.88, 0.16), rot=(4.0, -3.5, 0.0))
     # Ring of surviving amber indicator lamps round base
     for i in range(8):
         if i in (2, 5):

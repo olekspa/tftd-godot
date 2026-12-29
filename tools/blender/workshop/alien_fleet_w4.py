@@ -439,9 +439,11 @@ def build_uint1_15():
         (0.56, 0.072, "glow_amber"),
         (0.32, 0.092, "glow_white"),
     ]):
+        zb = -0.003 * (idx + 1)
+        ri = 0.04 + 0.02 * idx
         b.lathe_z(
             f"Lift_Disc_{idx}", paint,
-            [(rad, 0.00), (rad, h_m - 0.008), (rad - 0.02, h_m), (0.04, h_m), (0.04, 0.00)],
+            [(rad, zb), (rad, h_m - 0.008), (rad - 0.02, h_m), (ri, h_m), (ri, zb)],
             center=(cx, cy, 0.0), segs=36,
         )
     # 4 corner amber guide beacons
