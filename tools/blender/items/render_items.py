@@ -60,7 +60,10 @@ def main():
         spec.loader.exec_module(mod)
         kit.new_scene(SCALE)
         k = kit.Kit()
-        mod.build(k)
+        if n == 7 and stock_ordnance:
+            mod.build(k, original_bolts=True)
+        else:
+            mod.build(k)
         if DETAIL and n in SUPPORTED_DETAILS:
             from detail_weapons import add_details
             add_details(k, n)

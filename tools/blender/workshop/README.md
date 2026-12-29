@@ -1,6 +1,6 @@
 # Blender model workshop
 
-Build and inspect one model, an entire family, or all 127 workshop models. The
+Build and inspect one model, an entire family, or all 169 workshop models. The
 default `all` selector includes all 86 alien fleet terrain tiles.
 Everything generated here goes under `cache/fidelity/aaa`. No game installation,
 texture download, renderer fork or Blender add-on is needed.
@@ -17,6 +17,8 @@ The normal build does not run these tools.
 | `worker` | 1 | [Base technician with separate arm, head and body pivots](worker.py) |
 | `harbour` | 11 | [Crane, dock equipment, pipes and furniture](harbour.py) |
 | `interiors` | 15 | [Stasis pods, consoles, power equipment and doors](interiors.py) |
+| `pipes_scenery` | 20 | [Pipeline station decks and walls](pipes_scenery.py) |
+| `pyramid_scenery` | 22 | [Pyramid slopes, floors and relief walls](pyramid_scenery.py) |
 | `ruins` | 8 | [Monuments, island vegetation and wreckage](ruins.py) |
 
 ## Build a single model
@@ -47,9 +49,10 @@ review renders, and are not part of the workshop source.
 
 Replace `Craft_MANTA` in both build commands with a family, a list of exact
 keys or `all`. Pass exact keys to the Godot check, or use `all` to require
-the complete set of 127. Avoid concurrent bakes into one directory because
+the complete set of 169. Avoid concurrent bakes into one directory because
 the manifest is shared. Allow several GB of free space for a complete build with all five waves of tactical terrain tiles.
-The first 41 final GLBs alone occupied about 652 MiB on the test machine.
+The 169 GLBs alone occupied 2.15 GiB in the Windows build. Keep space
+for the separate textures, scene files and stage arrays as well.
 
 - **Stage** saves editable scenes to `blend/` and triangulated arrays to
   `stage/`. The Python recipes are canonical. Save manual Blender experiments
@@ -71,14 +74,16 @@ The first 41 final GLBs alone occupied about 652 MiB on the test machine.
 Run `& $py "$tool/test_raster.py"` to exercise a shared diagonal across
 two raster bands, reversed winding and deliberate double coverage.
 
-## Coverage
+## Checking the collection
 
-The 55 initial workshop bakes were checked together in Godot. All 72
-additional alien craft recipes produced Blender scenes and triangle arrays.
-The staged geometry passed checks for finite vertices, normals and in-range
-indices. The full material bake and Godot import were sampled separately on
-UEXT2_00, UEXT3_10, UINT1_00 and UINT1_19. A complete rebuild of all 127
-texture sets is still needed for full material coverage.
+Generate the entire library with `stage all` and then `bake all`. Use
+`verify.gd -- all` to import all 169 models in Godot. The standalone bake
+uses the workshop palette for the station and temple parts. The original
+game files are unnecessary for generation. The Godot test checks the GLB
+hash, UV overlap report, bound maps and the declared attachment points.
+It does not prove that tile edges line up in every mission or that moving
+parts have enough clearance. Review those in the game before replacing a
+terrain bank.
 
 ## Compare two versions
 
@@ -98,7 +103,8 @@ materials can look different under the game's terrain shader.
 ## Sources
 
 These recipes were developed with AI assistance. The 86 alien fleet
-tiles were adapted from the Google Antigravity modeling pass. Their geometry
+tiles, 20 pipeline tiles and 22 temple tiles were adapted from the Google
+Antigravity modeling pass. Their geometry
 and material generators are self-contained in this workshop.
 
 The 24 reusable hardware inputs in [machined](machined/) are small, untextured
