@@ -1,7 +1,7 @@
 # Blender model workshop
 
-Build and inspect one model, an entire family, or all 169 workshop models. The
-default `all` selector includes all 86 alien fleet terrain tiles.
+Build and inspect one model, an entire family, or all 175 workshop models. The
+default `all` selector includes the 86 alien fleet tiles and six Triton interior pieces.
 Everything generated here goes under `cache/fidelity/aaa`. No game installation,
 texture download, renderer fork or Blender add-on is needed.
 The normal build does not run these tools.
@@ -19,7 +19,14 @@ The normal build does not run these tools.
 | `interiors` | 15 | [Stasis pods, consoles, power equipment and doors](interiors.py) |
 | `pipes_scenery` | 20 | [Pipeline station decks and walls](pipes_scenery.py) |
 | `pyramid_scenery` | 22 | [Pyramid slopes, floors and relief walls](pyramid_scenery.py) |
+| `triton_bulkheads` | 6 | [Pressure door, open sill, two posts and two partitions](triton_bulkheads.py) |
 | `ruins` | 8 | [Monuments, island vegetation and wreckage](ruins.py) |
+
+The Triton group covers the closed pressure door (16), open threshold (17),
+corner post (42), skirting (43) and two partitions (44 and 45). These
+are workshop assets. The tactical door code still selects the standard
+terrain models. Keep complete open and closed sets together when
+reviewing placement, collision and the door animation.
 
 ## Build a single model
 
@@ -49,9 +56,9 @@ review renders, and are not part of the workshop source.
 
 Replace `Craft_MANTA` in both build commands with a family, a list of exact
 keys or `all`. Pass exact keys to the Godot check, or use `all` to require
-the complete set of 169. Avoid concurrent bakes into one directory because
+the complete set of 175. Avoid concurrent bakes into one directory because
 the manifest is shared. Allow several GB of free space for a complete build with all five waves of tactical terrain tiles.
-The 169 GLBs alone occupied 2.15 GiB in the Windows build. Keep space
+The 175 GLBs alone occupied 2.19 GiB in the Windows build. Keep space
 for the separate textures, scene files and stage arrays as well.
 
 - **Stage** saves editable scenes to `blend/` and triangulated arrays to
@@ -77,7 +84,7 @@ two raster bands, reversed winding and deliberate double coverage.
 ## Checking the collection
 
 Generate the entire library with `stage all` and then `bake all`. Use
-`verify.gd -- all` to import all 169 models in Godot. The standalone bake
+`verify.gd -- all` to import all 175 models in Godot. The standalone bake
 uses the workshop palette for the station and temple parts. The original
 game files are unnecessary for generation. The Godot test checks the GLB
 hash, UV overlap report, bound maps and the declared attachment points.
@@ -107,7 +114,7 @@ tiles, 20 pipeline tiles and 22 temple tiles were adapted from the Google
 Antigravity modeling pass. Their geometry
 and material generators are self-contained in this workshop.
 
-The 24 reusable hardware inputs in [machined](machined/) are small, untextured
+The 25 reusable hardware inputs in [machined](machined/) are small, untextured
 meshes paired with their editable Rattle Blender CSG recipes. The included
 GLBs let ordinary Blender use the parts directly. To reproduce a part with
 the optional Rattle CLI, run, for example,

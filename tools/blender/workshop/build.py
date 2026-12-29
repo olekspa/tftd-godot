@@ -18,11 +18,12 @@ import ruins
 import worker
 import pipes_scenery
 import pyramid_scenery
+import triton_bulkheads
 from aaa_forge import pack_aaa_glb
 
 FAMILIES = {m.__name__: m.RECIPES for m in (
     fleet, alien_fleet, alien_fleet_w2, alien_fleet_w3, alien_fleet_w4, alien_fleet_w5,
-    worker, harbour, interiors, ruins, pipes_scenery, pyramid_scenery,
+    worker, harbour, interiors, ruins, pipes_scenery, pyramid_scenery, triton_bulkheads,
 )}
 RECIPES = {k: v for bank in FAMILIES.values() for k, v in bank.items()}
 if len(RECIPES) != sum(map(len, FAMILIES.values())):
