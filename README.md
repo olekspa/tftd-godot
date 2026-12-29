@@ -48,6 +48,18 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 
 ## Recent pull requests
 
+[Tactical scenery](https://github.com/rothmich/tftd-godot/pull/24) · [Defence turrets](https://github.com/rothmich/tftd-godot/pull/25) · [3D Model Workshop](https://github.com/rothmich/tftd-godot/pull/26)
+
+| Procedural defence rooms | Split 4K models |
+| --- | --- |
+| ![Defence room cutaways · Procedural defence rooms](defences/turrets-before.jpg) | ![Defence room cutaways · Split 4K models](defences/turrets-after.jpg) |
+
+| Installed terrain | Baked scenery |
+| --- | --- |
+| ![Pipeline control room · Installed terrain](scenery/station-before.jpg) | ![Pipeline control room · Baked scenery](scenery/station-after.jpg) |
+
+[Six 4K viewer captures](library/) · [Fitted Triton window](triton-fit/) · [Alien hull fittings](fittings/)
+
 [Models in battle](https://github.com/rothmich/tftd-godot/pull/18) · [Deployment routes](https://github.com/rothmich/tftd-godot/pull/19) · [Alien ship supports](https://github.com/rothmich/tftd-godot/pull/20) · [Laboratory optics](https://github.com/rothmich/tftd-godot/pull/21) · [Alien surfaces](https://github.com/rothmich/tftd-godot/pull/22)
 
 [Alien turn test results](restarts/) · [Seabed lighting comparisons](caustics/)
@@ -139,5 +151,6 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Defence rooms in Godot](defences/) | 1 |
 | [3D Model Workshop](viewer/) | 3 |
 | [Triton window partition](triton-fit/) | 1 |
+| [Six models in the combined build](library/) | 6 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
