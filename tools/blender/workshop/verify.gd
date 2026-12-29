@@ -4,6 +4,8 @@ extends SceneTree
 
 const DEFAULT_DIR := "res://../cache/fidelity/aaa"
 const ANCHORS := "res://../tools/blender/workshop/anchors.json"
+const FITTING_KEYS := ["UEXT3_00", "UEXT3_01", "UEXT3_02", "UEXT3_06", "UEXT3_09",
+		"UINT1_15", "UINT1_19", "UINT1_21", "UINT1_27", "UINT1_29", "UINT1_31", "UINT1_32", "UINT1_38"]
 
 
 func _check_meshes(node: Node, nodes: Dictionary, errors: Array, maps: Dictionary) -> int:
@@ -89,6 +91,8 @@ func _initialize() -> void:
 		quit(1)
 		return
 	var keys: Array = manifest.keys() if args.size() == 1 and args[0] == "all" else Array(args)
+	if args.size() == 1 and args[0] == "fittings":
+		keys = FITTING_KEYS
 	if args.size() == 1 and args[0] == "all" and keys.size() != 175:
 		printerr("Expected all 175 models. For a partial bake, name the keys to check.")
 		quit(1)
@@ -97,6 +101,12 @@ func _initialize() -> void:
 	for key in keys:
 		if not manifest.has(key):
 			printerr("FAIL: missing model ", key)
+			continue
+		if key in ["UEXT3_00", "UEXT3_01", "UEXT3_02", "UEXT3_06"] and "alien_hull_rib" not in manifest[key].get("rattle_parts", []):
+			printerr("FAIL: missing machined hull rib marker for ", key)
+			continue
+		if key == "UINT1_38" and "alien_coil_ring" not in manifest[key].get("rattle_parts", []):
+			printerr("FAIL: missing coil ring collar marker for ", key)
 			continue
 		var file := folder.path_join("models/%s.glb" % key)
 		if FileAccess.get_sha256(file) != manifest[key].sha256 or manifest[key].uv_overlaps != 0:
