@@ -1,8 +1,10 @@
 """Run the graphics preview checks from a prepared checkout. See docs/graphics-review.md."""
 
 import argparse
+import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -19,26 +21,34 @@ def main():
     parser.add_argument("--reef", action="store_true", help="requires stock and relief terrain sets")
     parser.add_argument("--earth", action="store_true", help="requires the full offline Earth pack")
     parser.add_argument("--benthic", action="store_true", help="requires stock and folded leaf exports")
-    parser.add_argument("--workshop", action="store_true", help="requires 41 workshop models, built craft and weapons")
+    parser.add_argument("--workshop", action="store_true", help="requires all 169 workshop models, standard craft and weapons")
     parser.add_argument("--characters", action="store_true", help="requires all 26 generated TCR files")
     parser.add_argument("--weapons", action="store_true", help="requires both four-weapon exports")
     parser.add_argument("--vents", action="store_true", help="requires both volcanic terrain banks")
     parser.add_argument("--triton", action="store_true", help="requires deck and hatch comparison sets")
+    parser.add_argument("--laboratory", action="store_true", help="requires both Laboratory exports")
+    parser.add_argument("--fauna", action="store_true", help="requires six alien surface exports")
     args = parser.parse_args()
     LOGS.mkdir(parents=True, exist_ok=True)
     failures = []
 
-    def check(label, command, success, orbit=False, overview=False, preview=False):
+    def check(label, command, success, orbit=False, overview=False):
         env = dict(os.environ, TFTD_ORBIT=str(int(orbit)), TFTD_EARTH_8K=str(int(overview)))
         env.pop("TACTICAL_ZOOM_CAPTURE_DIR", None)
         env.pop("TFTD_CRAFT_PREVIEW_DIR", None)
-        if preview:
-            env["TFTD_CRAFT_PREVIEW_DIR"] = str(ROOT / "cache/fidelity/aaa/models")
+        env.pop("TFTD_CREATURE_DIR", None)
+        env.pop("TFTD_TILE_DIR", None)
+        if label == "interception_models":
+            env["TFTD_CRAFT_PREVIEW_DIR"] = "stock"
+        if label == "posts-stock":
+            env["TFTD_TILE_DIR"] = "stock"
+        if label.startswith("earth"):
+            env.pop("TFTD_ORBIT", None)
         log = LOGS / (label + ".log")
         try:
             with log.open("wb") as output:
                 result = subprocess.run(command, cwd=ROOT, env=env, stdout=output,
-                                        stderr=subprocess.STDOUT, timeout=240, check=False)
+                                        stderr=subprocess.STDOUT, timeout=900 if label == "workshop" else 360, check=False)
         except (OSError, subprocess.TimeoutExpired) as exc:
             print(f"{label} failed to run: {exc}")
             failures.append(label)
@@ -65,6 +75,10 @@ def main():
     scene("campaign_start", r"^NEW GAME AND SERVICE PASS$")
     scene("alien_turn_restart", r"^FAILS=0$")
     scene("tactical_inspection_zoom", r"^TACTICAL INSPECTION ZOOM \d+ checks, FAILS=0$")
+    check("deployment-connectivity", [
+        args.godot, "--headless", "--path", "project", "--fixed-fps", "60",
+        "--script", "../tests/battlefield.gd", "--", "--reachability-only",
+    ], r"^reachability deployments: 12 seeds, FAILS=0$")
     if args.air_lock:
         scene("air_lock_variants", r"^Air Lock comparison PASS$")
     if args.seats:
@@ -77,6 +91,7 @@ def main():
             sys.executable, "tools/blender/audit_meshes.py", str(models / "detailed/models"), "--strict",
         ], r'^\s*"files": \{')
     if args.reef:
+        scene("seabed_materials", r"^Seabed materials FAILS=0$")
         check("reef-relief", [
             args.godot, "--headless", "--path", "project", "--script", "../tests/reef_relief.gd",
             "--", str(ROOT / "cache/reef-stock"), str(ROOT / "cache/reef-relief"),
@@ -88,6 +103,9 @@ def main():
             "--", str(ROOT / "cache/stock"), str(ROOT / "cache/benthic"),
         ], r"^Benthic comparison 70 tiles, FAILS=0$")
     if args.characters:
+        check("native-model-selection", [
+            sys.executable, "tests/creature_preview.py", "--godot", args.godot,
+        ], r"^CREATURE PREVIEW PASS$")
         for bank, count in (("aquanaut", 24), ("aquatoid", 2)):
             check(bank, [
                 sys.executable, "tools/blender/check_creature_detail.py", bank, "--godot", args.godot,
@@ -113,15 +131,41 @@ def main():
         check("triton-detail-geometry", [
             sys.executable, "tools/blender/audit_meshes.py", "cache/triton-detailed/models", "--strict",
         ], r'^\s*"errors": 0$')
+    if args.laboratory:
+        check("laboratory", [
+            sys.executable, "tools/blender/base/test_laboratory_detail.py",
+            "cache/laboratory-stock/models/Laboratory.glb", "cache/laboratory-detailed/models/Laboratory.glb",
+            "--godot", shutil.which(args.godot) or args.godot,
+        ], r"^Verified default Laboratory detail and stock regression$")
+    if args.fauna:
+        check("alien-surfaces", [
+            sys.executable, "tools/blender/test_fauna_detail.py", args.godot,
+        ], r"^FAUNA GODOT 3 species, 6 native meshes, bounds and rig passed$")
+        check("alien-surfaces-installed", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/fauna_detail.gd", "--", "detail",
+        ], r"^FAUNA DETAIL FAILS=0$")
     if args.workshop:
+        catalog = subprocess.check_output([sys.executable, "-B", "tools/blender/workshop/build.py", "list"],
+                                          cwd=ROOT, text=True).splitlines()
+        groups = {row.split()[0]: row.split()[1:] for row in catalog if row.strip()}
+        required = {k for family in groups.values() for k in family}
+        installed = set(json.loads((ROOT / "cache/fidelity/aaa/manifest.json").read_text(encoding="utf8")))
+        if required != installed:
+            raise SystemExit(f"Missing workshop models {sorted(required - installed)}, "
+                             f"unexpected keys {sorted(installed - required)}")
+        print(f"Workshop scope: {len(installed)} local bakes, {len(required)} recipes")
         check("workshop", [
             args.godot, "--headless", "--path", "project",
             "--script", "../tools/blender/workshop/verify.gd", "--", "all",
-        ], r"^Workshop GLB checks 41/41$")
+        ], rf"^Workshop GLB checks {len(installed)}/{len(installed)}$")
+        for mode in ("stock", "detail"):
+            check("posts-" + mode, [
+                args.godot, "--headless", "--path", "project", "--script", "../tests/workshop_posts.gd", "--", mode,
+            ], rf"^Workshop posts {mode} instances=8 unique=2 .* FAILS=0$")
         scene("interception_models", r"^FAILS=0$")
         check("alternate-hulls", [
             args.godot, "--headless", "--path", "project", "--script", "../tests/interception_models.gd",
-        ], r"^FAILS=0$", preview=True)
+        ], r"^FAILS=0$")
     if args.earth:
         check("earth-pages", [sys.executable, "tests/earth_pages.py"], r"^OK$")
         scene("earth", r"^Earth \d+ checks FAILS=0$", True, True)

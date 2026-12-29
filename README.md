@@ -1,25 +1,32 @@
 # TFTD Godot
 
-> **Graphics preview** · Source branch for reviewing optional improvements to [rothmich/tftd-godot](https://github.com/rothmich/tftd-godot). The upstream beta download below does not include these changes.
+> **Graphics preview** · Combined source branch for reviewing graphics changes to [rothmich/tftd-godot](https://github.com/rothmich/tftd-godot). The upstream beta download below does not include these changes.
 
 | Try a feature | How to review it |
 | --- | --- |
-| [Orbital Geoscape](docs/geoscape-orbit.md) | Build the optional Earth layers, set `TFTD_ORBIT=1` and switch between satellite, seabed and campaign views. No data downloads during play. |
-| [Air Lock](docs/air-lock.md) | Compare matching Blender views and generate the optional lined dive pool with `hydraulic=1`. |
+| [Orbital Geoscape](docs/geoscape-orbit.md) | Build the Earth layers and switch between satellite, seabed and campaign views. No data downloads during play. |
+| [Air Lock](docs/air-lock.md) | The regular room build includes the lined diving pool. Use `hydraulic=0` for the original. |
 | [GLB inspection](docs/mesh-audit.md) | Check generated models for duplicate faces, degenerate triangles and edge topology. The scanner leaves files untouched. |
 | [Tactical camera](docs/tactical-inspection-zoom.md) | Hold Ctrl and scroll over the isometric battlefield to inspect a location at up to 4×. Home restores 1×. |
-| [Triton seats](docs/triton-stations.md) | Compare two optional crew stations with their stock counterparts. Both versions can be built in separate directories. |
+| [Triton seats](docs/triton-stations.md) | The normal terrain build includes both upgraded seats. Both versions can be built in separate directories. |
 | [Reef relief](docs/reef_relief.md) | Compare 36 limestone and rock variants with the original terrain at the same triangle count. |
-| [Kelp and seagrass](docs/terrain-benthic.md) | Use the optional folded leaf profiles on ten vegetation tiles. |
-| [Craft preview](docs/craft-preview.md) | Try a hull in an interception or a sub pen without replacing your normal GLBs. |
-| [Blender workshop](tools/blender/workshop/README.md) | Build one of 41 editable craft, crew and scenery models and its individual 4K maps. |
+| [Underwater lighting](https://github.com/rothmich/tftd-godot/pull/23) | Share caustic passes across terrain instances and release them with the previous battle. |
+| [Kelp and seagrass](docs/terrain-benthic.md) | Use folded leaf profiles on ten vegetation tiles. |
+| [Craft preview](docs/craft-preview.md) | Four locally baked hulls load automatically in interception. Two also appear in sub pens. |
+| [Blender workshop](tools/blender/workshop/README.md) | Build one of 169 editable craft, crew and scenery models and its individual 4K maps. |
 | [Aquanaut suits](docs/aquanaut-detail.md) | Compare suit contours and fitted hardware on helmeted and land variants. |
 | [Aquatoid skin](docs/aquatoid-detail.md) | Compare the cranial crest, eye sockets and chest in Blender and Vulkan. |
 | [Weapons](docs/weapon-details.md) | Full inventory frames and enlarged details for four weapons. |
 | [Volcanic vents](docs/volcanic-fissures.md) | Follow the new basalt rims on VOLC_15 and VOLC_40. |
 | [Triton deck and hatch](docs/triton_surface_details.md) | Check the deck and roof in the same studio setup. |
+| [Units in battle](docs/creature-models.md) | Load complete near and far pairs automatically with the original physical rigs. |
+| [Alien ship posts](docs/workshop-posts.md) | See the installed 4K supports on a Survey Ship. |
+| [Laboratory optics](docs/laboratory-scanhead.md) | Build the scanner lens and emitters as part of the room. |
+| [Alien surfaces](docs/fauna-detail.md) | Generate both render distances for the Gillman, Lobster Man and Tasoth. |
 
-[Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). The standard globe includes the [pointer controls](https://github.com/rothmich/tftd-godot/pull/1). The orbital camera activates only with the optional data and switch.
+Rebuild the native extension before running this branch. The revised room, weapon and terrain generators are the defaults. Generate the art locally and keep the original game data in place. The game never downloads a model or the Earth pack at startup.
+
+[Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). The standard globe includes the [pointer controls](https://github.com/rothmich/tftd-godot/pull/1). The orbital camera activates when the Earth pack is installed. Set `TFTD_ORBIT=0` for the original globe.
 
 An unofficial 3D remake of *X-COM: Terror from the Deep* in Godot 4.6 and C++20. Build an underwater base, intercept alien subs and send a squad down the Triton ramp into the dark. The aim is to keep the tension of the original turn-based game while making depth, damage and movement easier to read.
 
