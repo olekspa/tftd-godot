@@ -78,6 +78,7 @@ def add_hull_carapace(
     sweep_hull_section(b, "Hull_Cheek_L", "brass", face, HULL_PROFILE, sf, f0 + 0.003, bevel_f=0.008, sharp=38.0)
     sweep_hull_section(b, "Hull_Cheek_R", "brass", face, HULL_PROFILE, f1 - 0.003, 1.0 - sf, bevel_f=0.008, sharp=38.0)
     # Recessed center section (notched inward by recess_depth between u0..u1)
+    upper_tail = HULL_PROFILE[6:] if u1 >= 0.795 else HULL_PROFILE[5:]
     notched = (
         HULL_PROFILE[:4]
         + [
@@ -87,7 +88,7 @@ def add_hull_carapace(
             (T_HULL - recess_depth, u1),
             (T_HULL, u1),
         ]
-        + HULL_PROFILE[5:]
+        + upper_tail
     )
     sweep_hull_section(b, "Hull_Recess_Body", "brass", face, notched, f0, f1, bevel_f=0.006, sharp=36.0)
 
@@ -138,11 +139,11 @@ def add_y_brace_panel(b: AAABench, face: HullFace, f0: float, f1: float, u0: flo
     """Classic TFTD sunk armor panel with sculpted Y-brace spine, central Rattle boss & dark frame."""
     g = 0.018
     lf = g / face.length
-    # Dark framing border channels
+    # Dark framing border channels (L/R cleanly inset between B & T to avoid coplanar corner junctions)
     face_box(b, f"Pnl_Frm_B{tag}", "alien_survey_dark", face, f0, f1, u0, u0 + g * 1.1, -0.008, 0.005, bevel=0.004)
     face_box(b, f"Pnl_Frm_T{tag}", "alien_survey_dark", face, f0, f1, u1 - g * 1.1, u1, -0.008, 0.005, bevel=0.004)
-    face_box(b, f"Pnl_Frm_L{tag}", "alien_survey_dark", face, f0, f0 + lf, u0, u1, -0.008, 0.005, bevel=0.004)
-    face_box(b, f"Pnl_Frm_R{tag}", "alien_survey_dark", face, f1 - lf, f1, u0, u1, -0.008, 0.005, bevel=0.004)
+    face_box(b, f"Pnl_Frm_L{tag}", "alien_survey_dark", face, f0, f0 + lf, u0 + g * 1.18, u1 - g * 1.18, -0.007, 0.0045, bevel=0.004)
+    face_box(b, f"Pnl_Frm_R{tag}", "alien_survey_dark", face, f1 - lf, f1, u0 + g * 1.18, u1 - g * 1.18, -0.007, 0.0045, bevel=0.004)
     # Recessed inner bronze plate
     face_box(b, f"Pnl_Plate{tag}", "alien_copper", face, f0 + lf * 0.9, f1 - lf * 0.9, u0 + g, u1 - g, -0.012, 0.002, bevel=0.005)
 
@@ -512,12 +513,12 @@ def add_oval_porthole(b: AAABench, face: HullFace, fc: float = 0.66, uc: float =
         [(r + 0.09, -0.03), (r + 0.09, 0.024), (r + 0.04, 0.038), (r - 0.04, 0.038), (r - 0.04, -0.03)],
         segs=40, squash_z=sq, sharp=34.0,
     )
-    face_rattle(b, "alien_rib_collar", "brass", face, fc, uc, 0.022, (r + 0.06) * 2.0, (r + 0.06) * 2.0 * sq, 0.055)
+    face_rattle(b, "alien_coil_ring", "brass", face, fc, uc, 0.022, (r + 0.06) * 2.0, (r + 0.06) * 2.0 * sq, 0.095)
     # Recessed inner glowing cyan pressure-halo behind the domed viewport glass
     face_lathe(
         b, "Porthole_Inner_Glow", "glow_ice", face, fc, uc,
-        [(r * 0.86, 0.012), (r * 0.86, 0.028), (r * 0.62, 0.028), (r * 0.62, 0.012)],
-        segs=36, squash_z=sq, loop=True,
+        [(r * 0.86, 0.012), (r * 0.86, 0.028), (0.04, 0.028), (0.04, 0.012)],
+        segs=36, squash_z=sq, sharp=38.0,
     )
     # Domed deep-blue pressure viewport glass (solid watertight dome bulging smoothly to n=+0.068)
     face_lathe(
@@ -554,11 +555,11 @@ def build_uext3_09():
         [(0.94, -0.04), (0.94, 0.014), (0.86, 0.026), (0.76, 0.026), (0.76, -0.04)],
         segs=48, sharp=34.0,
     )
-    face_rattle(b, "alien_grav_iris", "brass", F, fc, uc, 0.018, 1.82, 1.82, 0.052)
+    face_rattle(b, "alien_coil_ring", "brass", F, fc, uc, 0.022, 1.82, 1.82, 0.110)
     face_lathe(
         b, "Diag_Port_Halo", "glow_cyan", F, fc, uc,
-        [(0.74, 0.008), (0.74, 0.022), (0.58, 0.022), (0.58, 0.008)],
-        segs=40, loop=True,
+        [(0.74, 0.008), (0.74, 0.024), (0.64, 0.026), (0.04, 0.026), (0.04, 0.008)],
+        segs=40, sharp=38.0,
     )
     face_lathe(
         b, "Diag_Port_Glass", "canopy_glass", F, fc, uc,

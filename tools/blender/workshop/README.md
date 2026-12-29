@@ -28,6 +28,27 @@ are workshop assets. The tactical door code still selects the standard
 terrain models. Keep complete open and closed sets together when
 reviewing placement, collision and the door animation.
 
+## Alien ship fittings
+
+The UEXT3 exterior now uses a machined hull rib behind the brace, a closed
+porthole ring and inset frame corners. The UINT1 interior separates the
+lift discs, leaves room between the stairs and their treads and clears the
+wall post from its cap. The power collar uses a lighter coil ring.
+
+After baking the following models, check the GLB digests, UV reports,
+material bindings and hardware selection with the focused test.
+
+`UEXT3_00`, `UEXT3_01`, `UEXT3_02`, `UEXT3_06`, `UEXT3_09`, `UINT1_15`,
+`UINT1_19`, `UINT1_21`, `UINT1_27`, `UINT1_29`, `UINT1_31`, `UINT1_32`,
+`UINT1_38`.
+
+```sh
+godot --headless --path project --script ../tools/blender/workshop/verify.gd -- fittings
+```
+
+[Matched Blender renders](https://github.com/olekspa/tftd-godot/tree/06ee9a23b958dd121b69c5696c95dc1427d5dcb0/fittings)
+show the previous and revised workshop exports.
+
 ## Build a single model
 
 Run from the repository root. The geometry step uses Blender's bundled
@@ -114,7 +135,7 @@ tiles, 20 pipeline tiles and 22 temple tiles were adapted from the Google
 Antigravity modeling pass. Their geometry
 and material generators are self-contained in this workshop.
 
-The 25 reusable hardware inputs in [machined](machined/) are small, untextured
+The 26 reusable hardware inputs in [machined](machined/) are small, untextured
 meshes paired with their editable Rattle Blender CSG recipes. The included
 GLBs let ordinary Blender use the parts directly. To reproduce a part with
 the optional Rattle CLI, run, for example,
