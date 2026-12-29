@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--reef", action="store_true", help="requires stock and relief terrain sets")
     parser.add_argument("--earth", action="store_true", help="requires the full offline Earth pack")
     parser.add_argument("--benthic", action="store_true", help="requires stock and folded leaf exports")
-    parser.add_argument("--workshop", action="store_true", help="requires all 169 workshop models, standard craft and weapons")
+    parser.add_argument("--workshop", action="store_true", help="requires all 175 workshop models, standard craft and weapons")
     parser.add_argument("--characters", action="store_true", help="requires all 26 generated TCR files")
     parser.add_argument("--weapons", action="store_true", help="requires both four-weapon exports")
     parser.add_argument("--vents", action="store_true", help="requires both volcanic terrain banks")

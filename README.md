@@ -13,7 +13,7 @@
 | [Underwater lighting](https://github.com/rothmich/tftd-godot/pull/23) | Share caustic passes across terrain instances and release them with the previous battle. |
 | [Kelp and seagrass](docs/terrain-benthic.md) | Use folded leaf profiles on ten vegetation tiles. |
 | [Craft preview](docs/craft-preview.md) | Four locally baked hulls load automatically in interception. Two also appear in sub pens. |
-| [Blender workshop](tools/blender/workshop/README.md) | Build one of 169 editable craft, crew and scenery models and its individual 4K maps. |
+| [Blender workshop](tools/blender/workshop/README.md) | Build one of 175 editable craft, crew and scenery models and its individual 4K maps. |
 | [Aquanaut suits](docs/aquanaut-detail.md) | Compare suit contours and fitted hardware on helmeted and land variants. |
 | [Aquatoid skin](docs/aquatoid-detail.md) | Compare the cranial crest, eye sockets and chest in Blender and Vulkan. |
 | [Weapons](docs/weapon-details.md) | Full inventory frames and enlarged details for four weapons. |
