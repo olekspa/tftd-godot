@@ -28,6 +28,8 @@ def main():
     parser.add_argument("--triton", action="store_true", help="requires deck and hatch comparison sets")
     parser.add_argument("--laboratory", action="store_true", help="requires both Laboratory exports")
     parser.add_argument("--fauna", action="store_true", help="requires six alien surface exports")
+    parser.add_argument("--model-banks", action="store_true",
+                        help="check installed scenery, fitted Triton parts, defence rooms and the viewer")
     args = parser.parse_args()
     LOGS.mkdir(parents=True, exist_ok=True)
     failures = []
@@ -40,7 +42,7 @@ def main():
         env.pop("TFTD_TILE_DIR", None)
         if label == "interception_models":
             env["TFTD_CRAFT_PREVIEW_DIR"] = "stock"
-        if label == "posts-stock":
+        if label in ("posts-stock", "fitted-stock"):
             env["TFTD_TILE_DIR"] = "stock"
         if label.startswith("earth"):
             env.pop("TFTD_ORBIT", None)
@@ -48,7 +50,7 @@ def main():
         try:
             with log.open("wb") as output:
                 result = subprocess.run(command, cwd=ROOT, env=env, stdout=output,
-                                        stderr=subprocess.STDOUT, timeout=900 if label == "workshop" else 360, check=False)
+                                        stderr=subprocess.STDOUT, timeout=900 if label in ("workshop", "scenery") else 360, check=False)
         except (OSError, subprocess.TimeoutExpired) as exc:
             print(f"{label} failed to run: {exc}")
             failures.append(label)
@@ -79,6 +81,35 @@ def main():
         args.godot, "--headless", "--path", "project", "--fixed-fps", "60",
         "--script", "../tests/battlefield.gd", "--", "--reachability-only",
     ], r"^reachability deployments: 12 seeds, FAILS=0$")
+    if args.model_banks:
+        check("scenery-converter", [
+            sys.executable, "-B", "tools/blender/terrain/test_prepare_scenery.py",
+        ], r"^OK$")
+        check("scenery", [
+            args.godot, "--headless", "--path", "project", "--fixed-fps", "60",
+            "--script", "../tests/scenery_bank.gd", "--", "ISLAND", "PORT", "PIPES", "PLANE",
+            "ATLAN", "MU", "GAL", "ALART", "GRUNGE", "CRYPT", "SEABED", "MSUNK",
+        ], r"^Scenery checks 12 FAILS=0$")
+        check("defences", [
+            args.godot, "--headless", "--path", "project", "--script", "../tests/base3d_defences.gd",
+            "--", "installed",
+        ], r"^FAILS=0$")
+        scene("model_workshop_viewer", r"^MODEL WORKSHOP \d+ checks, models=\d+, FAILS=0$")
+        for mode in ("stock", "detail"):
+            check("fitted-" + mode, [
+                args.godot, "--headless", "--path", "project", "--fixed-fps", "60",
+                "--script", "../tests/workshop_triton.gd", "--", mode,
+            ], r"^Triton checks FAILS=0$")
+        hashes = []
+        for mode in ("stock", "detail"):
+            path = LOGS / f"fitted-{mode}.log"
+            text = path.read_text(encoding="utf8", errors="replace") if path.exists() else ""
+            hashes.extend(re.findall(r"^Triton \w+ terrain=(-?\d+) ", text, re.MULTILINE))
+        if len(hashes) != 2 or hashes[0] != hashes[1]:
+            failures.append("fitted-placement")
+            print("fitted-placement FAILED, compare the Triton placement hashes")
+        else:
+            print("fitted-placement passed")
     if args.air_lock:
         scene("air_lock_variants", r"^Air Lock comparison PASS$")
     if args.seats:

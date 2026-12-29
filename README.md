@@ -20,7 +20,10 @@
 | [Volcanic vents](docs/volcanic-fissures.md) | Follow the new basalt rims on VOLC_15 and VOLC_40. |
 | [Triton deck and hatch](docs/triton_surface_details.md) | Check the deck and roof in the same studio setup. |
 | [Units in battle](docs/creature-models.md) | Load complete near and far pairs automatically with the original physical rigs. |
-| [Alien ship posts](docs/workshop-posts.md) | See the installed 4K supports on a Survey Ship. |
+| [Static ship fittings](docs/workshop-posts.md) | Fit the Triton partitions and check 4K supports on a Survey Ship. |
+| [Scenery](docs/scenery-bank.md) | Use compatible baked tiles automatically and share textures across a map. |
+| [Defence rooms](docs/defence-models.md) | Install rooms with independently moving turrets. |
+| [3D Model Workshop](docs/model_workshop_viewer.md) | From Terrain, compare local models and texture sizes at the same angle. |
 | [Laboratory optics](docs/laboratory-scanhead.md) | Build the scanner lens and emitters as part of the room. |
 | [Alien surfaces](docs/fauna-detail.md) | Generate both render distances for the Gillman, Lobster Man and Tasoth. |
 

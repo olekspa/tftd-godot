@@ -47,10 +47,13 @@ Open the [side-by-side gallery](https://github.com/olekspa/tftd-godot/tree/revie
 | [Triton deck and hatch](https://github.com/rothmich/tftd-godot/pull/17) | Measure the two fitted tiles in world space. Each adds a single mesh instance. | Blender and Godot. |
 | [Unit models in battle](https://github.com/rothmich/tftd-godot/pull/18) | Check local near and far pairs and stock rig preservation. | Rebuilt extension and Godot. |
 | [Battlefield routes](https://github.com/rothmich/tftd-godot/pull/19) | Test multi-turn connectivity on twelve seeds. | Local game data and Triton models. |
-| [Alien hull supports](https://github.com/rothmich/tftd-godot/pull/20) | Check post reuse and fog on the Survey Ship. | Both UINT3 post GLBs and original terrain. |
+| [Triton fittings and alien hull supports](https://github.com/rothmich/tftd-godot/pull/20) | Check mesh reuse, door rigs and fog on the Survey Ship and Triton. | Both UINT3 posts, original terrain and fitted copies of the Triton partitions. |
 | [Laboratory optics](https://github.com/rothmich/tftd-godot/pull/21) | Compare staff positions and interaction anchors. | Stock and detailed Laboratory exports. |
 | [Alien surfaces](https://github.com/rothmich/tftd-godot/pull/22) | Verify native near and far vertex digests. | Blender and Godot. |
 | [Underwater lighting](https://github.com/rothmich/tftd-godot/pull/23) | Check caustics, fog and material lifetime as the next battle replaces its terrain. | Godot with the active Blender coral bank. |
+| [Scenery](https://github.com/rothmich/tftd-godot/pull/24) | Check shared PBR models and unchanged terrain records. | Prepared scenery and original terrain. |
+| [Defence rooms](https://github.com/rothmich/tftd-godot/pull/25) | Check all four turret pivots, doors, roofs and crew positions. | Split defence GLBs. |
+| [Model viewer](https://github.com/rothmich/tftd-godot/pull/26) | Inspect variants from Terrain with matched zoom and orbit. | One or more local models. |
 
 ## Defaults and comparisons
 
@@ -75,7 +78,8 @@ The pointer and orbital contributions can be applied together. The ordinary glob
 5. For `--characters`, build all [Aquanaut](aquanaut-detail.md) and [Aquatoid](aquatoid-detail.md) variants. For `--triton`, use the two [deck and hatch exports](triton_surface_details.md). These commands already use the directories expected by the runner.
 6. For `--weapons`, follow the [item instructions](weapon-details.md) using `cache/weapons-stock` and `cache/weapons-detail` as output roots. For `--vents`, follow the [volcanic instructions](volcanic-fissures.md) using `cache/volcanic-stock` and `cache/volcanic-fissured`. Separate directories prevent the different generators from sharing an output folder.
 7. For `--fauna`, generate [all six alien meshes](fauna-detail.md). For `--laboratory`, export [both Laboratory variants](laboratory-scanhead.md) to `cache/laboratory-stock` and `cache/laboratory-detailed`.
-8. Run the checker from the repository root. Set `--godot` to the path of the console executable if necessary.
+8. Add `--model-banks` only with the [12 scenery test sets](scenery-bank.md), [four split rooms](defence-models.md), [fitted Triton models](workshop-posts.md) and a [viewer bank](model_workshop_viewer.md) installed. Use Python with Pillow. The combined check exercises both Triton modes and compares their placement hashes. Some tests need locally authored models beyond the public workshop recipes.
+9. Run the checker from the repository root. Set `--godot` to the path of the console executable if necessary.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python tools/blender/terrain/render_terrain.py -- cache/terrain 1 UEXT2 UEXT3 UINT1 UINT2 UINT3 TRITON
