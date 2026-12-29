@@ -1,85 +1,82 @@
-# The Geoscape (framework)
+# The Geoscape
 
-The strategy layer: the globe, the clock, the bases, craft and alien subs on it, and the way into a battle and back.
-This is the frame the rest of it will be built on. What works and what is only a stand-in is listed at the end.
+The Geoscape shows the world, campaign clock, bases, X-COM craft, alien contacts and
+sites. It connects campaign management to tactical missions and interception battles. This guide describes the version
+on the repository's `main` branch.
 
-## How to run it
+> **Graphics work is on a separate branch.** The higher-detail orbital globe preview and its implementation notes are
+> in the public [`graphics` branch](https://github.com/olekspa/tftd-godot/blob/graphics/docs/geoscape-orbit.md).
+> The globe and terrain changes from that branch are not part of the `main` branch described here. See the
+> [graphics overview](graphics.md) for the current branch map and screenshots.
 
+## Starting a campaign
+
+Run `godot --path project` from the repository root. The main menu offers **Skirmish**, **New Game**, **Battle Only**,
+**Load Game**, **Terrain**, **Settings** and **Quit**. New Game starts a campaign at the selected difficulty, with an
+optional Ironman save. Load Game opens the campaign records screen. Battle Only starts a selected tactical mission
+without a campaign. Skirmish opens the mission setup screen. Terrain opens the terrain gallery.
+
+Use this command to launch a standalone battle for testing.
+
+```text
+godot --path project -- --seed=4 --hour=12
 ```
-godot --path project
-```
 
-Without arguments the game opens on its main menu (`project/geoscape/main_menu.tscn`): **New Game**, **Load Saved
-Game**, **Battle Only** (the test battle, as before) and **Quit**. Started with battle arguments (`-- --seed=4 --hour=12`
-and the like) it goes straight into that battle, as it always has. The test:
+Run the headless Geoscape check from the repository root.
 
-```
+```text
 godot --path project --headless --script ../tests/geoscape.gd
 ```
 
-## The pieces
+## Globe and controls
 
-| File | What it does |
+The globe uses the game's `WORLD.DAT`, `TEXTURE.DAT` and Geoscape palette from the local game data. `WORLD.DAT` stores
+each polygon in 20 bytes. Four longitude and latitude pairs in eighths of a degree precede the texture number. A fourth longitude of -1 marks a triangle. In *Terror from the Deep*, the 733 polygons describe seas. The remaining area is land.
+`TEXTURE.DAT` contains 39 tiles of 32 by 32 pixels, in three sets of thirteen for three camera distances. The map is
+painted in memory when the Geoscape opens. The files are read from the user's game data and are not copied into this
+repository.
+
+On the globe, longitude 0 faces +Z, east turns toward +X, and north is +Y. A map
+tile repeats every eight degrees. The globe is shaded for day and night from the campaign clock and season. This
+`main`-branch implementation uses the original game's map and texture set. It does not provide the higher-resolution
+global terrain relief in the separate graphics branch.
+
+Drag with the left mouse button to rotate the globe. Use the mouse wheel or the panel's zoom buttons to zoom. The
+panel's turn buttons adjust the view in steps. The six speed buttons advance campaign time. **Space** pauses or resumes
+the clock. The **Bases**, **Graphs**, **Ufopaedia**, **Funding**, **Intercept** and **Options** buttons open the
+corresponding campaign screens or actions. The clock begins at noon on 1 January 2040. Its six speeds advance by 5
+seconds, 1 minute, 5 minutes, 30 minutes, 1 hour or 1 day per tick. The calendar includes leap years.
+
+## Campaign systems
+
+The saved campaign tracks bases and facilities, personnel, craft and equipment, alien vessels and contacts, mission
+sites, research, production, funding, score, campaign history and recovery. The campaign desk provides the records,
+base operations, research, manufacture, graphs, Ufopaedia, funding and settings screens. Research and production
+progress with campaign time, while alien activity, contact detection, mission sites, craft movement, interception
+opportunities and monthly events update the campaign.
+
+Craft can be sent to eligible sites or detected alien contacts. The campaign tracks craft condition, crew, equipment,
+fuel and return trips. Interception availability depends on contact and craft state. Selecting an interception opens
+the 3D underwater interception scene, whose result is applied back to the campaign. Selecting a mission site prepares
+its tactical deployment from the campaign and site state. Returning from battle applies the outcome, casualties and
+recovery to the campaign and resumes the Geoscape.
+
+## Source map
+
+| File | Responsibility |
 |---|---|
-| `src/loaders/tftd_geo.*` | Reads the game's world map (`GEODATA/WORLD.DAT`), the globe textures (`GEOGRAPH/TEXTURE.DAT`) and the Geoscape palette (`GEODATA/PALETTES.DAT`) |
-| `src/bridge/tftd_geo_world.*` | `TftdGeoWorld`: paints the seas into a map of the whole globe for its material, and says which sea lies at a point |
-| `project/geoscape/geo_math.gd` | Points on the globe, distances in nautical miles, movement along great circles, the sun's place, local time |
-| `project/geoscape/geo_clock.gd` | The clock and calendar from noon, 1 January 2040, and the game's six speeds |
-| `project/geoscape/geo_state.gd` | Everything a saved game holds, as plain data; JSON saves in `user://saves`; moving craft and subs; the battle's settings for a craft at a site, and what comes back |
-| `project/geoscape/geoscape.gd`, `globe.gdshader` | The scene: the globe with day and night, the camera, the markers, the panel |
-| `project/geoscape/main_menu.gd` | The first screen |
-| `project/geoscape/geo_art.gd`, `art_screen.gd` | The game's own look: its 320 x 200 screens (`GEOGRAPH/*.SCR`), the Geoscape palette and the background tints (`GEODATA/BACKPALS.DAT`), its two fonts (`BIGLETS.DAT`, `SMALLSET.DAT`); drawn into one 320 x 200 picture and enlarged with square pixels |
-| `project/geoscape/geo_music.gd` | The game's tunes from `SOUND/GM.CAT`: 2 the main menu, 3 to 8 the Geoscape (3 in the first month), 9 to 11 an interception; one shared player on the tree root, so a tune goes on without a break from the Geoscape into the base screens and back (a battle silences it) |
+| `src/loaders/tftd_geo.*` | Reads `WORLD.DAT`, `TEXTURE.DAT` and the Geoscape palette. |
+| `src/bridge/tftd_geo_world.*` | Builds the sea map used by the globe material and resolves a sea at a point. |
+| `project/geoscape/geo_math.gd` | Globe coordinates, nautical-mile distances, great-circle movement, sun position and local time. |
+| `project/geoscape/geo_clock.gd` | Campaign clock, calendar and time-speed steps. |
+| `project/geoscape/geo_state.gd` | Campaign data, saves, craft movement, contacts, mission setup and applied results. |
+| `project/geoscape/geoscape.gd`, `globe.gdshader` | Geoscape scene, globe, camera, markers, panel and campaign interactions. |
+| `project/geoscape/main_menu.gd` | Main menu and campaign, skirmish and battle entry points. |
+| `project/geoscape/geo_art.gd`, `art_screen.gd` | Reads and draws original 320 by 200 game screens, palette, background tints and fonts at integer pixel scale. |
+| `project/geoscape/geo_music.gd` | Reads menu, Geoscape and interception tunes from game data and keeps the shared player across strategy screens. |
 
-### The world map
+## Tactical handoff
 
-`WORLD.DAT` is 20 bytes to a polygon: four corners as longitude and latitude in eighths of a degree (longitude 0 to
-2880 east from Greenwich, latitude counted from -720 at the north pole), a fourth longitude of -1 for a triangle, then
-the polygon's texture number. In Terror from the Deep the polygons are the seas only (733 of them); where none lies
-there is land. `TEXTURE.DAT` holds 39 pictures of 32 x 32: three sets of thirteen, for three distances of the camera.
-Nothing read from the game is stored: the map is painted in memory each time the Geoscape opens.
-
-The map is laid on the globe by direction, so its points line up with `geo_math.gd`: longitude 0 faces +Z, east turns
-toward +X, north is +Y. A texture picture repeats every eight degrees.
-
-### Time
-
-A tick every 0.08 s moves the clock by the chosen speed's step: 5 seconds, 1 minute, 5 minutes, 30 minutes, 1 hour
-or 1 day, as the game's buttons. The calendar knows leap years (2040 is one). The sun's place (for the terminator)
-follows the time of day and the season.
-
-### The look
-
-The main menu is the game's window (256 x 160 at 32, 20 of its screen, as OpenXcom places it) over `BACK01.SCR` in
-background tint 4. The Geoscape's panel is the right-hand 64 pixels of `GEOBORD.SCR`, as tall as the window, with its
-buttons where the game has them; the clock, date and funds are written in its box with the small font. The rest of
-`GEOBORD.SCR` is the backdrop behind the globe. Windows over the Geoscape (launching a craft, a craft at a site, an
-interception, the options) are the game's frame over `BACK13.SCR`. Bases, Graphs, Ufopaedia and Funding only say they
-are not built yet.
-
-### Into the battle and back
-
-When a craft reaches a site the clock stops and the player is asked whether to begin. The state stays in Engine's
-metadata (`tftd_geo_state`) and the battle's settings go in `tftd_mission`: terrain (`CORAL` for a crashed sub, `PORT`
-for a terror site), the craft (`TRITON`, `HAMMER`, `LEVIATH`), a seed, the local hour at the site, the depth and the
-number of aquanauts aboard. `scripts/map_loader.gd` takes them in place of its command-line arguments. When the battle
-is over its result panel offers **Back to the Geoscape** instead of Restart: the outcome (won, lost, aborted) and the
-number of the squad who came home go back in `tftd_mission_result`; the site is cleared, the dead are marked, and the
-craft flies home.
-
-## What is only a stand-in
-
-- **Land** is painted a flat dark olive: the game's land art has not been worked out yet. The game's three texture
-  sets are there, but only the finest is used, whatever the camera's distance.
-- **Alien activity**: one crash site and one sub wandering between made-up points. No missions are generated, subs do
-  not land, nothing is detected by radar.
-- **Interception**: a craft sent after a sub catches it and the interception music plays, but the fight is one
-  choice with a made-up outcome (seven times in ten the sub sinks and leaves a crash site); there is no dogfight
-  screen.
-- **Research, manufacture, purchases, transfers, monthly funding**: kept in the save, worked by nothing.
-- **Bases**: one, with four facilities on its 6 x 6 grid; no base screen.
-- **Soldiers**: made up; the battle does not yet use their stats, names or armour, and the result does not say who
-  died, only how many (the first ones on the list are marked dead), nor what was recovered.
-- **Fuel** is kept but not used up.
-- **Craft and USO speeds** are taken from OpenXcom's rules for this game as a reference; nothing else of the game's
-  numbers is.
+Mission setup is carried into the battle through campaign mission state. It includes the deployment and terrain,
+selected craft, local time and depth, and the available squad. When battle ends, its result returns to the campaign for
+the debrief and recovery flow. The Geoscape then resumes with the updated campaign state.

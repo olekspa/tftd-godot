@@ -1,50 +1,52 @@
-# TFTD Godot
+# TFTD Godot · Graphics fork
 
-An unofficial 3D remake of *X-COM: Terror from the Deep* in Godot 4.6 and C++20. Build an underwater base, intercept alien subs and send a squad down the Triton ramp into the dark. The aim is to keep the tension of the original turn-based game while making depth, damage and movement easier to read.
+[Visual comparisons](docs/graphics.md) · [Graphics branch](https://github.com/olekspa/tftd-godot/tree/graphics) · [Build from source](#build-from-source) · [Campaign guide](docs/geoscape.md)
 
-**[Download the Windows x64 beta](https://github.com/rothmich/tftd-godot/releases/download/v0.1.0-beta.6/TFTD-Godot-Win64-Setup.exe)** · [Release notes and checksum](https://github.com/rothmich/tftd-godot/releases/tag/v0.1.0-beta.6) · [Report a bug](https://github.com/rothmich/tftd-godot/issues/new)
+[![The orbital Geoscape at dusk, with afternoon clouds over Africa and city lights across Asia](docs/images/unified/dusk.jpg)](docs/images/unified/dusk.jpg)
 
-**Requires your own installed English copy of Terror from the Deep.** The beta includes the campaign, individual battles and terrain viewer. The original game data stays on your computer.
+*The Geoscape at dusk in the Unified development build. Open any capture at full resolution.*
 
-![Aquanauts inside the Triton on the seabed before deployment](docs/images/battle.png)
+This fork of [rothmich/tftd-godot](https://github.com/rothmich/tftd-godot) explores how much more of the world you can read from the command screen and on the seabed. Follow the sunset across Earth, tilt down to a trench, then inspect the squad inside its transport.
 
-## Play on Windows
+## From orbit to the ocean floor
 
-1. Install the original game. Find its `TFD` folder containing `GEODATA`, `GEOGRAPH`, `MAPS`, `ROUTES`, `TERRAIN` and `UNITS`.
-2. Run the unsigned x64 installer. Select that data folder and a separate, empty installation directory for the remake. The installer recognises the default Steam location.
-3. Start `game\TFTD-Godot.exe` or use the shortcut. Choose **New Game** to select a difficulty and place your first base. **Skirmish** lets you configure a mission, squad and loadout. **Battle Only** starts a quick battle after you pick a difficulty. **Terrain** opens the map gallery.
-
-If you move the original game, update the single line in `game\tftd-path.txt`. Keep separate beta saves for now. Save compatibility across releases is still being tested.
-
-## From first contact to recovery
-
-| Geoscape | Base management |
+| Himalayan relief | Mariana Trench |
 | --- | --- |
-| ![Picking a site in the North Atlantic](docs/images/globe.png) | ![Meridian base and its facilities](docs/images/base.png) |
+| [![A low view across the plains toward snow-covered mountains](docs/images/unified/peaks.jpg)](docs/images/unified/peaks.jpg) | [![Ridges and a trench at a grazing angle in Seabed view](docs/images/unified/pacific.jpg)](docs/images/unified/pacific.jpg) |
 
-Manage research, production, crews, fuel and funding as alien activity changes across the globe. Choose which contacts to chase, how close to engage and when to pull back.
+**Orbit** combines satellite imagery, drifting clouds and city lights with the campaign clock. Switch to **Seabed** to follow the ridges below the water. **Chart** shows the coastlines the game uses for base placement. The [globe guide](docs/graphics.md#try-the-orbital-geoscape) covers the camera and local Earth data.
 
-![A Barracuda closing on an alien survey ship](docs/images/fight.png)
+## On the tactical map
 
-Damage from an interception carries over to the crash site. On the ground, floors can collapse, light affects sight and surviving aliens can be stunned for capture. Bring the squad and recovered equipment home, then prepare for the next contact.
+[![Aquanauts, deck lighting and equipment inside the submerged Triton](docs/images/unified/deployment.jpg)](docs/images/unified/deployment.jpg)
 
-## Rebuilt terrain
-
-The map blocks are drawn with the project's own Blender terrain library. Some tiles still use fallback artwork.
-
-| Island building | Underwater ruins |
+| Triton cutaway | Alien colony |
 | --- | --- |
-| ![Island building with rebuilt palms, railings and walls](docs/images/island-blender.png) | ![Rebuilt underwater ruins](docs/images/atlantis-blender.png) |
+| [![The transport with its roof hidden to show deployment positions](docs/images/unified/triton.jpg)](docs/images/unified/triton.jpg) | [![A Synomium device lights the surrounding colony room](docs/images/unified/colony.jpg)](docs/images/unified/colony.jpg) |
 
-## Beta status
+The cutaway shows the squad before deployment. The colony image uses a fixed inspection camera on a tactical map. [Compare the earlier and revised models](docs/graphics.md#tactical-comparisons) from matching viewpoints.
 
-The campaign runs from base placement through the T’leth mission. A complete playthrough still needs testing. Especially useful reports cover long campaigns, multi-stage missions, terrain gaps, targeting, and saves before and after a crash recovery. See [campaign checks](docs/campaign_parity.md), [base operations](docs/base_operations.md), [interception](docs/interception.md) and [mission rules](docs/original_missions.md).
+## Which build should I use?
 
-[Controls, technical notes and tests](docs/reference.md) · [How to contribute](CONTRIBUTING.md)
+| Goal | Where to start |
+| --- | --- |
+| Build the campaign and tactical game | [`main`](https://github.com/olekspa/tftd-godot/tree/main) contains the game source and this guide. |
+| Try the public graphics changes | [`graphics`](https://github.com/olekspa/tftd-godot/tree/graphics) includes the orbital renderer, terrain and model tools. The [setup notes](docs/graphics.md) explain which assets to generate locally. |
+| See the latest work | The images here come from **Unified**, a local integration build with additional assets, shaders and NVIDIA renderer tests. There is no public Unified installer. |
+| Play the upstream Windows beta | Visit [upstream releases](https://github.com/rothmich/tftd-godot/releases). Those packages use the upstream visuals. |
+
+**You need your own installed English copy of X-COM: Terror from the Deep.** Locate the `TFD` folder containing `GEODATA`, `GEOGRAPH`, `MAPS`, `ROUTES`, `TERRAIN` and `UNITS`. Keep those files on your machine.
 
 ## Build from source
 
-Use Godot 4.6.3, a C++20 compiler, Python 3, CMake, Ninja and Git. From the repository root, with the game closed, run
+Use Godot 4.6.3, a C++20 compiler, Python 3, CMake, Ninja and Git. For the public graphics preview, start with
+
+```sh
+git clone -b graphics https://github.com/olekspa/tftd-godot.git
+cd tftd-godot
+```
+
+For the campaign baseline, use `-b main` instead. With the game closed, run these commands from the repository root.
 
 ```sh
 git clone https://github.com/godotengine/godot-cpp.git thirdparty/godot-cpp
@@ -54,12 +56,20 @@ cmake --build build -j
 godot --headless --editor --path project --import
 ```
 
-Put the absolute path to your original game’s `TFD` directory on one line in `project/tftd-path.txt` or use the default Steam path. Run `godot --path project`. To reproduce an island mission, run `godot --path project -- --terrain=ISLAND --seed=42 --hour=12`.
+Put the absolute path to your `TFD` folder on one line in `project/tftd-path.txt` or use the default Steam path. Start with `godot --path project`.
+
+## Play and test
+
+Choose **New Game** to place a base, **Skirmish** to configure a mission, **Battle Only** for a quick encounter or **Terrain** to inspect maps. To repeat a daytime island mission, run `godot --path project -- --terrain=ISLAND --seed=42 --hour=12`.
+
+The campaign runs through the T’leth mission. Long campaigns and multi-stage missions still need playtesting. Keep separate saves when switching builds. For reports, include the branch, commit, renderer, active packs and steps to reproduce the issue.
+
+[Controls and tests](docs/reference.md) · [Campaign checks](docs/campaign_parity.md) · [Base operations](docs/base_operations.md) · [Interception](docs/interception.md) · [Mission rules](docs/original_missions.md) · [Contributing](CONTRIBUTING.md)
 
 Generated Blender libraries live under `cache/` outside version control. A fresh checkout can look different from the packaged beta. See the [terrain notes](docs/reference.md#terrain-modelled-in-blender) and [Windows packaging guide](tools/win64/README.md).
 
 ## Credits and license
 
-Project code and original contributions are released under the [GNU GPL v3.0](LICENSE). Rules draw on [OpenXcom](https://github.com/OpenXcom/OpenXcom) (GPL-3.0). Instruments come from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) by Versilian Studios (CC0). See the [mesh credits](project/meshes/README.md) for Blender Studio’s human base meshes (CC0).
+Project code and original contributions are released under the [GNU GPL v3.0](LICENSE). Rules draw on [OpenXcom](https://github.com/OpenXcom/OpenXcom) (GPL-3.0). Instruments come from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) by Versilian Studios (CC0). See the [mesh credits](project/meshes/README.md) for Blender Studio’s human base meshes (CC0) and the [Earth imagery credits](docs/graphics.md#earth-data-and-credits) for NASA and NOAA sources.
 
 This unofficial fan project has no affiliation with or endorsement from the owners of X-COM. The original game and artwork visible in screenshots remain the property of their respective owners. Please keep original game files out of the repository and releases.

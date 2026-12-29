@@ -2,15 +2,16 @@
 
 [Back to setup and downloads](../README.md)
 
-These development notes describe individual systems as they were built. Some controls, test commands and feature descriptions may differ in the beta.
+These notes describe the playable `main` branch. For the current Geoscape scope and controls, see the
+[Geoscape guide](geoscape.md). The higher-detail globe preview is being developed separately on the public
+[`graphics` branch](https://github.com/olekspa/tftd-godot/blob/graphics/docs/geoscape-orbit.md).
 
 ## Geoscape
 
-Started without arguments the game opens on a main menu: a new game or a saved one on the Geoscape, or a battle on
-its own as before (started with battle arguments it goes straight into the battle). The Geoscape shows the globe
-painted from the game's own world map and textures, day and night, the clock at the game's six speeds, a base, a
-craft that can be sent to an alien crash site, and the battle that follows and the way back. It is a framework: much
-is a stand-in for now. See `docs/geoscape.md`.
+Started without arguments, the game opens on a menu for a campaign, saved game, skirmish, standalone battle and terrain
+gallery. The Geoscape uses the original world map and textures, day and night shading, the campaign clock, and the
+strategic systems described in the [Geoscape guide](geoscape.md). This main-branch globe does not include the separate
+graphics branch's higher-resolution global terrain relief.
 
 **Bases** on the Geoscape opens the base screens, with the game's pictures read from the player's own game files
 in the game's layout and colours, our own frames, buttons and letters drawn crisp at full size and the game's pictures
