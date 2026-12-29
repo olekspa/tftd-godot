@@ -50,6 +50,8 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 
 [Models in battle](https://github.com/rothmich/tftd-godot/pull/18) · [Deployment routes](https://github.com/rothmich/tftd-godot/pull/19) · [Alien ship supports](https://github.com/rothmich/tftd-godot/pull/20) · [Laboratory optics](https://github.com/rothmich/tftd-godot/pull/21) · [Alien surfaces](https://github.com/rothmich/tftd-godot/pull/22)
 
+[Alien turn test results](restarts/) · [Seabed lighting comparisons](caustics/)
+
 ## Antigravity workshop
 
 | Original lift | Revised lift |
@@ -127,5 +129,7 @@ Open a section below, then select any still for the original pixel dimensions. T
 | [Laboratory scanner optics](scanner/) | 1 |
 | [Gillman, Lobster Man and Tasoth](species/) | 6 |
 | [Pipeline and pyramid models](station-tiles/) | 2 |
+| [Restart during alien actions](restarts/) | 1 |
+| [Shared underwater lighting](caustics/) | 3 |
 
 Only review media and captions are stored on this branch. No game data archives, installers, texture packs or playable builds are included. The comparison pairs include earlier project builds as well as upstream views. The labels identify the baseline for each pair.
