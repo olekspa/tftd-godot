@@ -2,7 +2,7 @@
 
 # Limestone and boulders
 
-Matching Blender renders from the stock generator and its optional relief pass. Look under the limestone ledges and along the boulder's lower edge. Each pair uses an identical camera, exposure and light setup. This variation changes the wall contours and vertex colors within the existing triangle count.
+Matching Blender renders from the stock generator and its revised relief pass. Look under the limestone ledges and along the boulder's lower edge. Each pair uses an identical camera, exposure and light setup. This variation changes the wall contours and vertex colors within the existing triangle count.
 
 ## CORAL_10 · limestone ledges
 

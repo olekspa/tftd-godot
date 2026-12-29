@@ -2,7 +2,7 @@
 
 # Volcanic terrain
 
-Two of the nine vent tiles from the optional Blender export. Follow the outer edge of each chimney to see the broken basalt ring and radiating seams. Camera and lighting are fixed within each pair.
+Two of the nine vent tiles from the revised Blender export. Follow the outer edge of each chimney to see the broken basalt ring and radiating seams. Camera and lighting are fixed within each pair.
 
 ## Vent 15
 

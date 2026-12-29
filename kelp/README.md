@@ -2,7 +2,7 @@
 
 # Kelp and seagrass
 
-Matched studio renders of two WEEDS tiles. The optional export replaces the ribbon skirt with folded leaves and fine seagrass. Look along the lower edge of the colony. Each pair shares one camera, a common framing box, lighting and sample count.
+Matched studio renders of two WEEDS tiles. The current build replaces the ribbon skirt with folded leaves and fine seagrass. Look along the lower edge of the colony. Each pair shares one camera, a common framing box, lighting and sample count.
 
 ## WEEDS_03
 

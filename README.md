@@ -34,17 +34,31 @@ The [Geoscape pointer](pointer/), [Air Lock](room/), [orbital renderer](orbit/) 
 
 ## Room and equipment studies
 
-| Air Lock · default | Air Lock · lined |
+| Air Lock · upstream | Air Lock · lined |
 | --- | --- |
-| ![Dive pool · Air Lock · default](room/pool-before.jpg) | ![Dive pool · Air Lock · lined](room/pool-after.jpg) |
+| ![Dive pool · Air Lock · upstream](room/pool-before.jpg) | ![Dive pool · Air Lock · lined](room/pool-after.jpg) |
 
 | Triton · stock | Triton · detailed seat |
 | --- | --- |
 | ![Tile 38 · Triton · stock](stations/cabin-before.jpg) | ![Tile 38 · Triton · detailed seat](stations/cabin-after.jpg) |
 
-| Limestone · stock | Limestone · optional relief |
+| Limestone · stock | Limestone · relief |
 | --- | --- |
-| ![CORAL_10 · Limestone · stock](reef/coral-before.jpg) | ![CORAL_10 · Limestone · optional relief](reef/coral-after.jpg) |
+| ![CORAL_10 · Limestone · stock](reef/coral-before.jpg) | ![CORAL_10 · Limestone · relief](reef/coral-after.jpg) |
+
+## Recent pull requests
+
+[Models in battle](https://github.com/rothmich/tftd-godot/pull/18) · [Deployment routes](https://github.com/rothmich/tftd-godot/pull/19) · [Alien ship supports](https://github.com/rothmich/tftd-godot/pull/20) · [Laboratory optics](https://github.com/rothmich/tftd-godot/pull/21) · [Alien surfaces](https://github.com/rothmich/tftd-godot/pull/22)
+
+## Antigravity workshop
+
+| Original lift | Revised lift |
+| --- | --- |
+| ![UEXT2_00 · Original lift](hatches/lift-before.jpg) | ![UEXT2_00 · Revised lift](hatches/lift-after.jpg) |
+
+| Earlier build | Revised assembly |
+| --- | --- |
+| ![UINT2_01 · Earlier build](ufo/uint2_01-before.jpg) | ![UINT2_01 · Revised assembly](ufo/uint2_01-after.jpg) |
 
 ## Unit models in battle
 
