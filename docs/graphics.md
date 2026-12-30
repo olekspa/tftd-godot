@@ -1,8 +1,18 @@
 # Graphics field guide
 
-The images on the [front page](../README.md) and in this gallery are Godot captures from a local integration build called **Unified**. Open the images for the full frame. The globe and tactical views retain their 3840 × 2160 resolution. JPEG encoding keeps the download smaller.
+The images on the [front page](../README.md) and in this gallery are Godot captures from a local integration build called **Unified**. Open any image at full resolution. The globe and tactical views are 3840 × 2160 JPEGs. The panel details below are lossless crops from 1920 × 1080 captures.
 
 [![Daylight over Africa, Europe and the Indian Ocean in Orbit mode](images/unified/clouds.jpg)](images/unified/clouds.jpg)
+
+## Geoscape command panel
+
+The six campaign commands are back at the top, with funds, the clock and the original two-column speed layout below. The first two captures show the same instant. The third shows the clock paused at the end of a leap year.
+
+| Earlier panel | Unified · Running | Unified · Paused |
+| --- | --- | --- |
+| [![Earlier panel with numbered sections and three speed columns](images/unified/panel-earlier.png)](images/unified/panel-earlier.png) | [![Revised panel at 11:07:35 with the five-second speed selected](images/unified/panel-running.png)](images/unified/panel-running.png) | [![Paused gold clock at 23:59:59 with the Resume button, 30-minute speed and Chart view](images/unified/panel-paused.png)](images/unified/panel-paused.png) |
+
+The clock uses fixed-width digits so the time stays steady as it advances. When paused, the clock turns gold and **Pause** changes to **Resume**. The checkmark keeps track of the selected speed. Use the gold arrows to turn the globe, **Tilt** to look along the surface and **Labels** to show or hide place names.
 
 ## Try the orbital Geoscape
 
@@ -40,7 +50,7 @@ The **Triton** pair shows the transport in the tactical game. Compare its nose g
 
 The [graphics branch review](https://github.com/olekspa/tftd-godot/blob/graphics/docs/graphics-review.md) lists public changes. See the [model workshop](https://github.com/olekspa/tftd-godot/blob/graphics/docs/model_workshop_viewer.md), [Air Lock](https://github.com/olekspa/tftd-godot/blob/graphics/docs/air-lock.md) and [craft preview](https://github.com/olekspa/tftd-godot/blob/graphics/docs/craft-preview.md) for focused tests. The [review media branch](https://github.com/olekspa/tftd-godot/tree/review-media) preserves earlier comparisons.
 
-The latest cloud shading, additional scenery sets, streamed material cache and NVIDIA tactical configuration shown here are development work. Building the public branch alone will produce a different result. The [main campaign guide](geoscape.md) describes the default source branch.
+The redesigned command panel, latest cloud shading, additional scenery sets, streamed material cache and NVIDIA tactical configuration shown here are Unified development work. Building the public branch alone will produce a different result. The [main campaign guide](geoscape.md) describes the default source branch.
 
 ## Earth data and credits
 

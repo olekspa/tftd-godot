@@ -2,9 +2,9 @@
 
 [Visual comparisons](docs/graphics.md) · [Graphics branch](https://github.com/olekspa/tftd-godot/tree/graphics) · [Build from source](#build-from-source) · [Campaign guide](docs/geoscape.md)
 
-[![The orbital Geoscape at dusk, with afternoon clouds over Africa and city lights across Asia](docs/images/unified/dusk.jpg)](docs/images/unified/dusk.jpg)
+[![The Geoscape at dusk, with city lights across Asia and the redesigned command panel on the right](docs/images/unified/dusk.jpg)](docs/images/unified/dusk.jpg)
 
-*The Geoscape at dusk in the Unified development build. Open any capture at full resolution.*
+*The Geoscape at dusk in the Unified development build. [Compare the earlier and redesigned command panels](docs/graphics.md#geoscape-command-panel) or open the image at full resolution.*
 
 This fork of [rothmich/tftd-godot](https://github.com/rothmich/tftd-godot) explores how much more of the world you can read from the command screen and on the seabed. Follow the sunset across Earth, tilt down to a trench, then inspect the squad inside its transport.
 
