@@ -1,6 +1,6 @@
 extends "res://geoscape/geoscape.gd"
 ## The campaign scene owns the clock, contacts, dialogs and placement rules.
-## Delegate to its normal camera and HUD unless the local Earth pack is active.
+## The command panel works with both cameras. Only orbital tools need the Earth pack.
 
 const Orbit := preload("res://geoscape/orbit.gd")
 const Navigation := preload("res://geoscape/orbit_navigation.gd")
@@ -35,16 +35,20 @@ func _build_world() -> void:
 	_cam.near = 0.001
 
 func _site_bar(back: CanvasLayer, deep: TextureRect, layer: CanvasLayer) -> Control:
-	if not _orbit: return super._site_bar(back, deep, layer)
-	deep.hide()
-	_orbit.background(back)
+	if OS.get_environment("TFTD_ORBIT") == "0":
+		return super._site_bar(back, deep, layer)
+	if _orbit:
+		deep.hide()
+		_orbit.background(back)
+		var features := OrbitFeatures.new()
+		features.setup(self)
+		layer.add_child(features)
 	_panel.hide()
-	var features := OrbitFeatures.new()
-	features.setup(self)
-	layer.add_child(features)
 	_orbit_panel = OrbitPanel.new()
-	_orbit_panel.setup(self)
+	_orbit_panel.setup(self, _orbit != null)
 	layer.add_child(_orbit_panel)
+	if not _orbit:
+		return super._site_bar(back, deep, layer)
 	return preload("res://geoscape/orbit_site.gd").new(BAR, Kit.PAL_GEOSCAPE, 4)
 
 func _look_at(lat: float, lon: float) -> void:

@@ -1,6 +1,12 @@
 # Orbital Geoscape
 
-Godot 4.6.3 loads the orbital renderer automatically when the local Earth pack is present. The original map takes over if the required layers are missing or you set `TFTD_ORBIT=0`. No game files or Earth textures are included here. See [Build and check](#build-and-check) below.
+The [graphics branch](../README.md#build-from-source) shows the new command panel as soon as you enter a campaign. The standard globe uses the original map with rotation arrows and zoom buttons. Godot 4.6.3 loads the orbital renderer and its extra controls automatically when the local [Earth pack](#build-and-check) is present. Set `TFTD_ORBIT=0` before launch to restore both the original globe and the original panel. Game files and Earth textures stay on your machine.
+
+## Command panel
+
+The six campaign commands sit above the funds, clock and date. Press **Space** or click **Pause** to stop time. The clock turns gold and **Resume** restarts the selected speed. Choosing any of the six speeds also restarts time. The checkmark shows which speed is active.
+
+Drag the globe or use the gold arrows to turn it. Scroll over the map or click **+** and **−** to zoom. The wheel leaves the map alone over the panel. During base placement the campaign commands and time controls are disabled. With the Earth pack installed, you can still select **Chart** to check the coastline.
 
 ## Using the globe
 
@@ -14,7 +20,7 @@ After building the pack, launch the game and enter a campaign. The regular Geosc
 | O | Cycle through the three modes, including during site selection |
 | Right drag or Shift + left drag | Adjust camera tilt continuously from overhead to 78°. Right-click retains its cancel action while placing a base |
 | T or Tilt | Look north over the selected area at a 66° tilt. Toggle again to restore the previous zoom. Available outside placement and dialogs |
-| L | Toggle geographic annotations. Campaign contact names follow the existing labels preference |
+| L or Labels | Toggle geographic annotations. Campaign contact names follow the existing labels preference |
 | Pointer | Inspect approximate elevation or depth at the cursor. In Chart the readout reports campaign land or sea |
 
 Click without dragging to select a contact or propose a base site. Small pointer tremors are ignored. Releasing over the command strip ends the drag. Changing focus cancels it. The wheel leaves the map alone over the command strip and dialogs. A drag starting against empty space turns the globe by a distance scaled to the viewport. Rotation stops at 85° north or south. At the horizon and poles, the camera can run out of room to hold the exact point under the pointer.
@@ -81,7 +87,7 @@ Remove-Item Env:TFTD_ORBIT -ErrorAction SilentlyContinue
 godot --path project
 ```
 
-For the 8K overview without regional or worldwide streaming, also set `$env:TFTD_EARTH_8K = '1'` before launching. To return to the ordinary globe, set `$env:TFTD_ORBIT = '0'`. None of these switches change a saved campaign. The original map keeps its own camera, marker selection, zoom limits and controls. The orbital camera is created only when the orbital renderer loads.
+For the 8K overview without regional or worldwide streaming, also set `$env:TFTD_EARTH_8K = '1'` before launching. To return to the ordinary globe and classic panel, set `$env:TFTD_ORBIT = '0'`. None of these switches change a saved campaign. The original map keeps its own camera, marker selection and zoom limits. The orbital camera is created only when the orbital renderer loads.
 
 ## Regression checks
 

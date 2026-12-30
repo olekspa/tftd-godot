@@ -2,6 +2,8 @@
 
 > **Graphics preview** · Combined source branch for reviewing graphics changes to [rothmich/tftd-godot](https://github.com/rothmich/tftd-godot). The upstream beta download below does not include these changes.
 
+**[Build this branch](#build-from-source)** to get the [new Geoscape command panel](https://github.com/olekspa/tftd-godot/blob/main/docs/graphics.md#geoscape-command-panel). It works on the standard globe with your installed game data. The optional Earth pack adds the three map views, tilt and place names.
+
 | Try a feature | How to review it |
 | --- | --- |
 | [Orbital Geoscape](docs/geoscape-orbit.md) | Build the Earth layers and switch between satellite, seabed and campaign views. No data downloads during play. |
@@ -29,7 +31,7 @@
 
 Rebuild the native extension before running this branch. The revised room, weapon and terrain generators are the defaults. Generate the art locally and keep the original game data in place. The game never downloads a model or the Earth pack at startup.
 
-[Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). The standard globe includes the [pointer controls](https://github.com/rothmich/tftd-godot/pull/1). The orbital camera activates when the Earth pack is installed. Set `TFTD_ORBIT=0` for the original globe.
+[Browse the comparisons and videos](https://github.com/olekspa/tftd-godot/tree/review-media) or [review the individual PRs and run the regression suite](docs/graphics-review.md). The standard globe includes the [pointer controls](https://github.com/rothmich/tftd-godot/pull/1). Set `TFTD_ORBIT=0` before launch to restore the original globe and panel.
 
 An unofficial 3D remake of *X-COM: Terror from the Deep* in Godot 4.6 and C++20. Build an underwater base, intercept alien subs and send a squad down the Triton ramp into the dark. The aim is to keep the tension of the original turn-based game while making depth, damage and movement easier to read.
 
@@ -83,7 +85,14 @@ See [Triton surface details](docs/triton_surface_details.md) to build and compar
 
 ## Build from source
 
-Use Godot 4.6.3, a C++20 compiler, Python 3, CMake, Ninja and Git. From the repository root, with the game closed, run
+Use Godot 4.6.3, a C++20 compiler, Python 3, CMake, Ninja and Git. For a fresh checkout, select the graphics branch explicitly.
+
+```sh
+git clone -b graphics https://github.com/olekspa/tftd-godot.git
+cd tftd-godot
+```
+
+From the repository root, with the game closed, run
 
 ```sh
 git clone https://github.com/godotengine/godot-cpp.git thirdparty/godot-cpp

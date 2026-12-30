@@ -67,7 +67,9 @@ Build the [Earth pack](geoscape-orbit.md) once. It loads automatically. The orig
 | Volcanic vents | `--stock-vents` |
 | Item icons and weapons | `--stock-ordnance` |
 
-The pointer and orbital contributions can be applied together. The ordinary globe keeps its pointer controls when the orbital switch is off or the required maps are missing. The orbital mode adds tilt and terrain sampling. Campaign rules still use the original map.
+The [Geoscape command panel](geoscape-orbit.md#command-panel) loads on both globes. Without Earth maps, the standard globe keeps its pointer controls and the panel shows rotation and zoom. The Earth pack adds map layers, tilt and geographic labels. Set `TFTD_ORBIT=0` to compare the original globe and panel. Campaign rules still use the original map.
+
+Run `godot --headless --path project --script ../tests/orbit_panel.gd` to check both layouts without game data or maps. The graphics suite also runs `geoscape_pointer.gd` with the default settings and with the classic panel. Use `--earth` to require the orbital controls as well.
 
 ## Reproduce the checks
 

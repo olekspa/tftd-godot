@@ -35,7 +35,7 @@ def main():
     failures = []
 
     def check(label, command, success, orbit=False, overview=False):
-        env = dict(os.environ, TFTD_ORBIT=str(int(orbit)), TFTD_EARTH_8K=str(int(overview)))
+        env = dict(os.environ, TFTD_EARTH_8K=str(int(overview)))
         env.pop("TACTICAL_ZOOM_CAPTURE_DIR", None)
         env.pop("TFTD_CRAFT_PREVIEW_DIR", None)
         env.pop("TFTD_CREATURE_DIR", None)
@@ -44,8 +44,10 @@ def main():
             env["TFTD_CRAFT_PREVIEW_DIR"] = "stock"
         if label in ("posts-stock", "fitted-stock"):
             env["TFTD_TILE_DIR"] = "stock"
-        if label.startswith("earth"):
+        if orbit is None or label.startswith("earth"):
             env.pop("TFTD_ORBIT", None)
+        else:
+            env["TFTD_ORBIT"] = str(int(orbit))
         log = LOGS / (label + ".log")
         try:
             with log.open("wb") as output:
@@ -67,11 +69,15 @@ def main():
         command = [args.godot, "--headless", "--path", "project", "--fixed-fps", "60",
                    "--script", f"../tests/{test}.gd"]
         label = test + ("-8k" if overview else "-orbit" if orbit else "")
+        if orbit is None:
+            label += "-default"
         check(label, command, success, orbit, overview)
 
     check("mesh-audit", [sys.executable, "tests/audit_meshes.py"], r"^OK$")
     scene("geoscape", r"^FAILS=0$")
     scene("geoscape_pointer", r"^Geoscape pointer: \d+ checks, 0 failures$")
+    scene("geoscape_pointer", r"^Geoscape pointer: \d+ checks, 0 failures$", orbit=None)
+    scene("orbit_panel", r"^Orbit panel \d+ checks FAILS=0$")
     scene("sonar_controls", r"^FIVE SECOND PASS$")
     scene("base_raid", r"^CINEMATIC AND AUDIO PASS$")
     scene("campaign_start", r"^NEW GAME AND SERVICE PASS$")
@@ -202,6 +208,7 @@ def main():
         scene("earth", r"^Earth \d+ checks FAILS=0$", True, True)
         scene("earth", r"^Earth \d+ checks FAILS=0$", True)
         scene("earth_mouse", r"^Mouse \d+ checks FAILS=0$", True)
+        scene("geoscape_pointer", r"^Geoscape pointer: \d+ checks, 0 failures$", True)
         scene("earth_cities", r"^earth_cities: .* checks passed$", True)
         scene("earth_planet", r"^PLANET .* FAILS=0$", True)
         scene("geoscape", r"^FAILS=0$", True)
