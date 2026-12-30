@@ -40,13 +40,34 @@ These are matched views from the same development project. The earlier column is
 
 | Earlier | Revised |
 | --- | --- |
+| [![Round fittings scattered over the base floor](images/unified/base-defense-earlier.jpg)](images/unified/base-defense-earlier.jpg) | [![The same base floor with unsupported hardware removed](images/unified/base-defense.jpg)](images/unified/base-defense.jpg) |
 | [![Earlier Triton exterior with the roof cut away](images/unified/triton-earlier.jpg)](images/unified/triton-earlier.jpg) | [![Fitted hull panels and updated deck lighting](images/unified/triton.jpg)](images/unified/triton.jpg) |
 | [![Alien colony with the earlier terrain meshes](images/unified/colony-earlier.jpg)](images/unified/colony-earlier.jpg) | [![Revised colony with the glowing Synomium device](images/unified/colony.jpg)](images/unified/colony.jpg) |
 | [![Earlier Aquanaut glove material](images/unified/gloves-earlier.jpg)](images/unified/gloves-earlier.jpg) | [![New grip surface, wrist seals and knuckle contours](images/unified/gloves.jpg)](images/unified/gloves.jpg) |
 
+In **base defense**, follow the red service lines across the foreground of `XBASES13`. The earlier floor has large discs across the walkways. The revised exporter checks the support beneath each fitting and drops hardware that cannot sit flush. Both views use the same camera and the same tactical layout.
+
 The **Aquanaut** images are 1600 × 1440 inspection renders of the rigged game model. Both use the same pose and studio lights. Look at the transition from the wrist computer to the textured palm.
 
 The **Triton** pair shows the transport in the tactical game. Compare its nose glazing, wing surfaces and the light around the open cabin. The **colony** pair uses a locked inspection camera in map block `A_BASE15`. Both views use the local NVIDIA renderer at native 4K with Ray Reconstruction. The revised scene loads nearby high-resolution materials and keeps the device’s light attached to its tile.
+
+[![Inside the Triton, a pilot seat faces a green display beside the perforated deck](images/unified/triton-console.jpg)](images/unified/triton-console.jpg)
+
+The **Triton cabin** is a fixed camera view from the tactical map. The floor grilles, seams and fittings are visible at full resolution. The 3840 × 2160 capture used native Ray Reconstruction. The renderer confirmed that the seat assembly was using a 4096 × 4096 texture.
+
+## Vehicle inspection
+
+| Earlier Displacer | Revised Displacer |
+| --- | --- |
+| [![Two small light guards protrude into the front intake](images/unified/displacer-earlier.jpg)](images/unified/displacer-earlier.jpg) | [![Continuous bronze rim around the open intake](images/unified/displacer.jpg)](images/unified/displacer.jpg) |
+
+The Displacer used to share the Coelacanth’s extra lamp guards. Removing those blocks clears the intake. From behind, the two chassis now have distinct propulsion hardware.
+
+| Coelacanth · twin jets | Displacer · central drive and steering jets |
+| --- | --- |
+| [![Twin circular jets mounted over the rear grille](images/unified/coelacanth-stern.jpg)](images/unified/coelacanth-stern.jpg) | [![A central drive ring and four small steering nozzles on the bronze hull](images/unified/displacer-stern.jpg)](images/unified/displacer-stern.jpg) |
+
+These 1600 × 1440 Godot Vulkan inspection views use the playable models. Each of the four vehicle variants has its own 4096 × 4096 texture atlas. The inspection stage uses studio lighting so the hardware is easy to see.
 
 ## Interception comparisons
 

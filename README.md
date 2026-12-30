@@ -24,7 +24,19 @@ This fork of [rothmich/tftd-godot](https://github.com/rothmich/tftd-godot) explo
 | --- | --- |
 | [![The transport with its roof hidden to show deployment positions](docs/images/unified/triton.jpg)](docs/images/unified/triton.jpg) | [![A Synomium device lights the surrounding colony room](docs/images/unified/colony.jpg)](docs/images/unified/colony.jpg) |
 
-The cutaway shows the squad before deployment. The colony image uses a fixed inspection camera on a tactical map. [Compare the earlier and revised models](docs/graphics.md#tactical-comparisons) from matching viewpoints.
+The cutaway shows the Triton on turn one. Zoom in on the hull to see how the blue panels meet around the cockpit, then [step inside the cabin](docs/images/unified/triton-console.jpg). The colony image uses a fixed inspection camera on a tactical map.
+
+## Vehicles and base defense
+
+| Coelacanth · Aqua Jet | Displacer · Pulse Wave Torpedo |
+| --- | --- |
+| [![Tracked yellow Coelacanth with two banks of rockets](docs/images/unified/coelacanth.jpg)](docs/images/unified/coelacanth.jpg) | [![Bronze Displacer with a clear forward intake](docs/images/unified/displacer.jpg)](docs/images/unified/displacer.jpg) |
+
+These are the in-game vehicles on the Unified inspection stage. [See both drive assemblies and compare the earlier Displacer](docs/graphics.md#vehicle-inspection).
+
+[![A domed installation surrounded by blue floor panels and red service lines in an X-COM base](docs/images/unified/base-defense.jpg)](docs/images/unified/base-defense.jpg)
+
+The base floor now follows the seams of the underlying tiles. [Compare the same room before and after the hardware changes](docs/graphics.md#tactical-comparisons) or open the image at native 4K.
 
 ## Which build should I use?
 
