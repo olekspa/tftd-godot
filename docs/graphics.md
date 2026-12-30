@@ -6,6 +6,8 @@ The images on the [front page](../README.md) and in this gallery are Godot captu
 
 ## Geoscape command panel
 
+[Build the graphics branch](https://github.com/olekspa/tftd-godot/blob/graphics/README.md#build-from-source) to use this panel. It appears on the standard globe with rotation and zoom controls. The optional [Earth pack](#try-the-orbital-geoscape) adds the three map views, **Tilt** and **Labels** shown below. Set `TFTD_ORBIT=0` to restore the classic globe and panel.
+
 The six campaign commands are back at the top, with funds, the clock and the original two-column speed layout below. The first two captures show the same instant. The third shows the clock paused at the end of a leap year.
 
 | Earlier panel | Unified · Running | Unified · Paused |
@@ -50,7 +52,7 @@ The **Triton** pair shows the transport in the tactical game. Compare its nose g
 
 The [graphics branch review](https://github.com/olekspa/tftd-godot/blob/graphics/docs/graphics-review.md) lists public changes. See the [model workshop](https://github.com/olekspa/tftd-godot/blob/graphics/docs/model_workshop_viewer.md), [Air Lock](https://github.com/olekspa/tftd-godot/blob/graphics/docs/air-lock.md) and [craft preview](https://github.com/olekspa/tftd-godot/blob/graphics/docs/craft-preview.md) for focused tests. The [review media branch](https://github.com/olekspa/tftd-godot/tree/review-media) preserves earlier comparisons.
 
-The redesigned command panel, latest cloud shading, additional scenery sets, streamed material cache and NVIDIA tactical configuration shown here are Unified development work. Building the public branch alone will produce a different result. The [main campaign guide](geoscape.md) describes the default source branch.
+The latest cloud shading, additional scenery sets, streamed material cache and NVIDIA tactical configuration shown here remain specific to Unified. The [main campaign guide](geoscape.md) describes the default source branch.
 
 ## Earth data and credits
 
