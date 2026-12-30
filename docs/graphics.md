@@ -48,6 +48,19 @@ The **Aquanaut** images are 1600 × 1440 inspection renders of the rigged game m
 
 The **Triton** pair shows the transport in the tactical game. Compare its nose glazing, wing surfaces and the light around the open cabin. The **colony** pair uses a locked inspection camera in map block `A_BASE15`. Both views use the local NVIDIA renderer at native 4K with Ray Reconstruction. The revised scene loads nearby high-resolution materials and keeps the device’s light attached to its tile.
 
+## Interception comparisons
+
+The earlier D.U.P. launcher encloses three tubes in a single box. The revised model exposes the cylinders beneath two clamps. On the Ajax torpedo, follow the coloured bands back to the fins and the shrouded propulsor.
+
+| Earlier | Revised |
+| --- | --- |
+| [![Earlier D.U.P. launcher with a flat lower housing](images/unified/dup-earlier.png)](images/unified/dup-earlier.png) | [![Three D.U.P. launch tubes with retaining clamps and machined rims](images/unified/dup.png)](images/unified/dup.png) |
+| [![Earlier Ajax torpedo seen from the tail](images/unified/ajax-earlier.png)](images/unified/ajax-earlier.png) | [![Revised Ajax with a shrouded propulsor, fins and red bands](images/unified/ajax.png)](images/unified/ajax.png) |
+
+These are inspection renders of the models loaded by the interception scene. Both columns use the same lighting, camera angles and framing procedure. The NVIDIA build renders at 2560 × 1440 and uses DLSS to produce the 3840 × 2160 PNGs. The revised models had their 4096 × 4096 material maps loaded before capture.
+
+The three launchers and two torpedoes keep their existing firing and guidance points. Unified can switch to the earlier models for comparison. The weapon rules and damage values stay the same.
+
 ## What is public?
 
 The [graphics branch review](https://github.com/olekspa/tftd-godot/blob/graphics/docs/graphics-review.md) lists public changes. See the [model workshop](https://github.com/olekspa/tftd-godot/blob/graphics/docs/model_workshop_viewer.md), [Air Lock](https://github.com/olekspa/tftd-godot/blob/graphics/docs/air-lock.md) and [craft preview](https://github.com/olekspa/tftd-godot/blob/graphics/docs/craft-preview.md) for focused tests. The [review media branch](https://github.com/olekspa/tftd-godot/tree/review-media) preserves earlier comparisons.
